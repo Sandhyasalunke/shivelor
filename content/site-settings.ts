@@ -30,7 +30,7 @@ export const settings: SiteSettings = {
     //   (a WhatsApp Business link like "https://wa.me/message/ABC123" also works).
     // Every WhatsApp button on the website will then open a chat with you.
     // Leave it as "" until you add it.
-    whatsapp: "",
+    whatsapp: "+91 81438 29415",
 
     // Your email address. Example: "hello@shivelor.com"
     email: "",
