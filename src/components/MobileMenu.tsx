@@ -83,7 +83,7 @@ export function MobileMenu({ collections, labels, whatsapp, email, whatsappLabel
     <>
       <button
         type="button"
-        className={`icon-btn ${styles.menuToggle}`}
+        className="icon-btn"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
