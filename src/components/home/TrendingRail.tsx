@@ -33,7 +33,8 @@ export function TrendingRail({ label, children }: { label: string; children: Rea
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector("li");
-    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = card ? card.getBoundingClientRect().width + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 

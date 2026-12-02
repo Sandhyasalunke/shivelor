@@ -158,9 +158,14 @@
 .arrow:hover:not(:disabled) { background: var(--plum-700); color: #fff; }
 .arrow:disabled { opacity: 0.35; cursor: default; }
 
+/* Phones: one full card at a time, with small arrows centred below it
+   (swiping still works too) */
 @media (max-width: 640px) {
-  .item { flex-basis: 76%; }
-  .controls { display: none; } /* swipe on phones */
+  .track { gap: var(--gutter); padding-bottom: 18px; }
+  .item { flex-basis: 100%; }
+  .controls { justify-content: center; gap: 16px; }
+  .arrow { width: 40px; height: 40px; }
+  .arrow svg { width: 18px; height: 18px; }
   .head { align-items: flex-start; flex-direction: column; gap: 16px; }
   .viewAllText strong { font-size: 26px; }
 }
