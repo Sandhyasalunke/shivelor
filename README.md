@@ -2,7 +2,7 @@
 
 The website for **Shivelor**: a catalogue and showcase of handmade art,
 thoughtful gifts and bespoke commissions. Visitors browse the collections and
-contact the atelier directly on WhatsApp or by email.
+contact Shivelor directly on WhatsApp or by email.
 
 **Built with:** React 19 · Next.js 16 (App Router, static export) ·
 TypeScript · CSS Modules · self-hosted Google Fonts via `next/font`.

@@ -1,6 +1,7 @@
 Put your "Blooming Bouquets" photos in this folder (public/images/collections/blooming-bouquets/).
 
   cover.jpg     the photo shown on the "Blooming Bouquets" card on the homepage
+                AND in the big framed photo at the top of the homepage
   any-name.jpg  one photo per artwork, e.g. peacock-mandala.jpg
                 (lowercase, no spaces — use hyphens instead)
 

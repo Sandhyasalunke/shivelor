@@ -60,7 +60,7 @@ export const settings: SiteSettings = {
     // write its path here, e.g. "images/site/logo.png". Leave "" to show the name.
     logoImage: "",
     tagline: "A little world of handmade creativity, thoughtful gifts, and artistic expressions made with love.",
-    footerLabel: "Atelier & Boutique",
+    footerLabel: "Handmade Boutique",
     // What Google and link previews (WhatsApp, Instagram…) show for your site
     seoTitle: "Shivelor — Handmade Art & Thoughtful Gifts",
     seoDescription: "Shivelor is a little world of handmade creativity, thoughtful gifts and artistic expressions — every creation made with care and love.",
@@ -95,15 +95,22 @@ export const settings: SiteSettings = {
         "Bespoke Personalization",
         "Authentic Provenance",
       ],
-      // The large framed photo on the right (file in public/images/site/)
-      image: "images/site/hero.jpg",
+      // The large framed photo on the right shows your bouquets.
+      // It uses the Blooming Bouquets cover photo. If that photo isn't added
+      // yet, it shows your first Trending bouquet instead.
+      // To use a different photo, change this path, e.g. "images/site/hero.jpg"
+      image: "images/collections/blooming-bouquets/cover.jpg",
       // Which part of the photo to keep in view: "center", "top", "bottom",
       // "left", "right", or a mix such as "center top".
       imageFocus: "center",
-      imageCaption: "Lippan & Mirror Artwork",
-      imageTag: "Bespoke Craft",
-      badgeLabel: "Atelier Certified",
-      badgeText: "Devoted Craftsmanship",
+      imageCaption: "Blooming Bouquets",
+      imageTag: "Everlasting",
+      // Where visitors go when they click the photo
+      imageLink: "/collections/blooming-bouquets/",
+      // The maroon tab on the photo. badgeLabel is the small line above it
+      // (leave "" for none).
+      badgeLabel: "",
+      badgeText: "Trending",
     },
 
     // The collection cards section
@@ -182,7 +189,7 @@ export const settings: SiteSettings = {
      7. CONTACT PAGE TEXT
      ------------------------------------------------------------------ */
   contactPage: {
-    eyebrow: "Atelier Contact",
+    eyebrow: "Get in Touch",
     title: "Let’s create something beautiful.",
     text: "Message us about a piece you love, ask what is available, or share an idea for something made just for you.",
     whatsappTitle: "WhatsApp",
@@ -192,7 +199,7 @@ export const settings: SiteSettings = {
     emailText: "Prefer email? Write to us and we will reply personally.",
     emailButton: "Send an Email",
     notSetYet: "Coming soon",
-    instagramText: "Follow the atelier on Instagram",
+    instagramText: "Follow Shivelor on Instagram",
     commissionsEyebrow: "Bespoke Orders",
     commissionsTitle: "Custom commissions",
     commissionsText: "Crafting individual personalized artifacts on prior commission. Share your idea, the occasion and the space it is for, and we will guide you from there.",
@@ -215,7 +222,7 @@ export const settings: SiteSettings = {
   footer: {
     quickLinksTitle: "Quick Links",
     collectionsTitle: "Artisan Collections",
-    contactTitle: "Atelier Contact",
+    contactTitle: "Contact Us",
     bespokeTitle: "Bespoke Orders",
     bespokeText: "Crafting individual personalized artifacts on prior commission.",
     // {year} becomes the current year automatically

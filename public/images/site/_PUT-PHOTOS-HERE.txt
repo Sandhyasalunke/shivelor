@@ -1,8 +1,10 @@
 Photos for the homepage go in this folder (public/images/site/):
 
-  hero.jpg         the large framed photo at the top of the homepage
   philosophy.jpg   the tall photo in the "More than just art" section
   logo.png         (optional) your logo — see content/site-settings.ts -> brand -> logoImage
+
+The big framed photo at the TOP of the homepage shows your bouquets: it uses
+public/images/collections/blooming-bouquets/cover.jpg (see that folder).
 
 File names must match exactly (lowercase .jpg).
 Full help: WEBSITE_UPDATE_GUIDE.md

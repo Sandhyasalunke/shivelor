@@ -174,8 +174,8 @@ export const catalogue: Collection[] = [
   {
     id: "coming-soon",
     name: "Coming Soon",
-    tag: "Atelier Preview",
-    description: "New artistic explorations, seasonal holiday collections, and customized stationery atelier pieces in the making.",
+    tag: "Sneak Preview",
+    description: "New artistic explorations, seasonal holiday collections, and customized stationery pieces in the making.",
     cover: "cover.jpg",
     comingSoon: true, // shows "Peek Preview" instead of "Explore Collection"
     artworks: [

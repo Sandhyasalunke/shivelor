@@ -33,15 +33,17 @@
   background: #fff;
   box-shadow: var(--shadow-md), 0 0 0 1px rgb(231 224 233 / 0.7);
 }
-.media { aspect-ratio: 5 / 4; overflow: hidden; border-radius: 12px; background: var(--panel); }
+.media { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 12px; background: var(--panel); }
+.media img { transition: scale 0.7s ease; }
+a.media:hover img { scale: 1.03; }
 .caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: 12px;
-  /* leaves room on the left for the "Atelier Certified" badge */
-  padding: 11px 14px 11px 228px;
+  /* leaves room on the left for the maroon "Trending" tab */
+  padding: 11px 14px 11px 170px;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-family: var(--serif);
@@ -70,7 +72,7 @@
   text-transform: uppercase;
   opacity: 0.85;
 }
-.badge strong { display: block; font-family: var(--serif); font-size: 15px; font-weight: 600; }
+.badge strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
 
 @media (max-width: 1240px) {
   .caption { padding-left: 14px; }
@@ -91,5 +93,5 @@
   .media { border-radius: 10px; }
   .caption { flex-wrap: wrap; padding: 10px 12px; font-size: 14.5px; }
   .badge { top: -18px; left: 12px; gap: 10px; padding: 10px 16px 10px 12px; }
-  .badge strong { font-size: 13.5px; }
+  .badge strong { font-size: 15px; }
 }

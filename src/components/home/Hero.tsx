@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { settings } from "@content/site-settings";
+import { getTrending } from "@/lib/catalogue";
 import { resolveImage } from "@/lib/images";
 import { Icon } from "../Icon";
 import { Photo } from "../Photo";
@@ -6,6 +8,16 @@ import styles from "./Hero.module.css";
 
 export function Hero() {
   const h = settings.home.hero;
+
+  // The framed photo: the chosen image, or, until it is added, the first
+  // Trending bouquet that has a photo.
+  let image = resolveImage(h.image);
+  if (!image.src) {
+    const firstWithPhoto = getTrending()?.items.find((item) => item.image.src);
+    if (firstWithPhoto) image = firstWithPhoto.image;
+  }
+  const photo = <Photo image={image} alt={h.imageCaption} focus={h.imageFocus} priority />;
+
   return (
     <section className={`container ${styles.hero}`}>
       <div>
@@ -31,9 +43,13 @@ export function Hero() {
 
       <div className={styles.visual}>
         <figure className={styles.frame}>
-          <div className={styles.media}>
-            <Photo image={resolveImage(h.image)} alt={h.imageCaption} focus={h.imageFocus} priority />
-          </div>
+          {h.imageLink ? (
+            <Link href={h.imageLink} className={styles.media} aria-label={h.imageCaption || "View collection"}>
+              {photo}
+            </Link>
+          ) : (
+            <div className={styles.media}>{photo}</div>
+          )}
           {(h.imageCaption || h.imageTag) && (
             <figcaption className={styles.caption}>
               <span>{h.imageCaption}</span>
@@ -43,9 +59,9 @@ export function Hero() {
         </figure>
         {h.badgeText && (
           <div className={styles.badge}>
-            <Icon name="badge" size={26} />
+            <Icon name="sparkle" size={22} />
             <span>
-              <small>{h.badgeLabel}</small>
+              {h.badgeLabel && <small>{h.badgeLabel}</small>}
               <strong>{h.badgeText}</strong>
             </span>
           </div>

@@ -44,7 +44,7 @@ shivelor/
 │
 ├── public/
 │   └── images/                   ← ★ WHERE YOUR PHOTOS GO ★
-│       ├── site/                 ← Homepage photos (hero.jpg, philosophy.jpg)
+│       ├── site/                 ← Homepage photos (philosophy.jpg, logo)
 │       └── collections/
 │           ├── lippan-art/       ← Lippan Art photos
 │           ├── blooming-bouquets/
@@ -125,7 +125,7 @@ what goes inside. You can leave it there; it is harmless.
    the preview.
 
 > `localhost:3000` only works **on your computer**, while `npm run dev` is
-> running. It is not a public address. For a public address, see section 14.
+> running. Your public website is **https://shivelor.vercel.app** (section 14).
 
 ### The "Setup checklist" box (only you can see it)
 
@@ -194,7 +194,7 @@ published website, visitors see "Photograph coming soon" instead.
 - the **Enquire** button on every artwork and every Trending Bouquet,
 - the "Ask on WhatsApp" and "Email Us" buttons on collection pages,
 - the Contact page and the Commissions section,
-- the "Atelier Contact" column in the footer,
+- the "Contact Us" column in the footer,
 - the "Notify Me" button in the Collector's Circle.
 
 ### The message visitors send you
@@ -277,14 +277,30 @@ and Mac. If a photo shows on your computer, it will also work once published.
 
 ### Homepage photos
 
-Put these two photos in **`public/images/site/`**:
+**The big framed photo at the top of the homepage shows your bouquets.**
+It uses the Blooming Bouquets cover photo:
+
+```
+public/images/collections/blooming-bouquets/cover.jpg
+```
+
+So one photo does two jobs: the top of the homepage *and* the Blooming
+Bouquets card. Until that photo is added, the frame shows your **first
+Trending bouquet** (section 7). Clicking the frame opens the Blooming
+Bouquets collection. The maroon tab on the photo says **Trending**.
+
+Best shape: landscape (about 5 : 4).
+
+> To use a different photo there, save it in `public/images/site/` (for example
+> `hero.jpg`) and in `content/site-settings.ts` → `hero:` change
+> `image: "images/collections/blooming-bouquets/cover.jpg",` to
+> `image: "images/site/hero.jpg",`
+
+The other homepage photo goes in **`public/images/site/`**:
 
 | File name           | Where it appears                                     | Best shape               |
 | ------------------- | ---------------------------------------------------- | ------------------------ |
-| `hero.jpg`          | Large framed photo at the top of the homepage       | Landscape (about 5 : 4)  |
 | `philosophy.jpg`    | Tall photo in the "More than just art" section      | Portrait (about 4 : 5)   |
-
-If you use exactly these names, nothing needs editing.
 
 ### Collection cover photos
 
@@ -595,7 +611,7 @@ Use **Ctrl + F** (Mac: **Cmd + F**) to search for the words you want to change.
 | Menu words (Home, Collections, Commissions…)           | `site-settings.ts`   | `navigation:`                     |
 | "Art that stays with you." and the text below          | `site-settings.ts`   | `home:` → `hero:`                 |
 | The three points under the hero                        | `site-settings.ts`   | `hero:` → `highlights:`           |
-| Caption, tag and badge on the hero photo               | `site-settings.ts`   | `hero:` → `imageCaption`, `imageTag`, `badgeLabel`, `badgeText` |
+| "Blooming Bouquets" caption, "Everlasting" label, maroon "Trending" tab on the top photo | `site-settings.ts` | `hero:` → `imageCaption`, `imageTag`, `badgeText` |
 | "Explore Our Creations" heading                        | `site-settings.ts`   | `home:` → `collections:`          |
 | "Trending Bouquets" section                            | `site-settings.ts`   | `home:` → `trending:`             |
 | "More than just art." section, quote, button           | `site-settings.ts`   | `home:` → `philosophy:`           |
@@ -689,10 +705,19 @@ git push
 
 ## 14. Publish the website online
 
-**You have not chosen a hosting platform yet**, so the website has no public
-address yet. GitHub stores the files but does not show them as a website.
+Your website is live on **Vercel** at:
 
-When you choose a hosting service, these are the settings it will ask for:
+**https://shivelor.vercel.app**
+
+Vercel is connected to your GitHub repository. **To publish an update, just
+do step 13** (commit and push to GitHub). Vercel notices the push, builds the
+website by itself, and the live site updates a minute or two later. Refresh
+the page to see it.
+
+You can watch each update being published in your Vercel dashboard under
+**Deployments**. A green "Ready" means it is live.
+
+These are the settings Vercel uses (already set up, shown here for reference):
 
 | Setting              | Value              |
 | -------------------- | ------------------ |
@@ -701,17 +726,9 @@ When you choose a hosting service, these are the settings it will ask for:
 | Output folder        | `out`              |
 | Node.js version      | 20 or newer        |
 
-Most hosting services can connect straight to your GitHub repository. After
-that, **publishing an update is simply step 13**: push your changes to GitHub,
-and the live website rebuilds itself a minute or two later.
-
-> **Note for GitHub Pages:** if you ever use GitHub Pages *without* your own
-> domain name, the site lives at an address ending in `/shivelor/`, and one
-> extra setting is needed in `next.config.ts`. With your own domain (e.g.
-> `shivelor.com`), nothing changes.
-
-When you have chosen a hosting service and domain, add the exact steps to
-this section so they are in one place.
+> **Your own domain:** to use an address like `shivelor.com` later, buy the
+> domain and add it in Vercel → your project → **Settings → Domains**. Nothing
+> in the website files needs to change.
 
 ### Before you publish for the first time
 

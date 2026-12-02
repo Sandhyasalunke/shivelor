@@ -82,6 +82,7 @@ export type SiteSettings = {
       imageFocus: string;
       imageCaption: string;
       imageTag: string;
+      imageLink: string;
       badgeLabel: string;
       badgeText: string;
     };
