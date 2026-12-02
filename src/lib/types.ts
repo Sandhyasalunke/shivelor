@@ -1,0 +1,207 @@
+/* =====================================================================
+   The "shape" of your content files.
+   Because of these types, VS Code underlines mistakes in
+   content/catalogue.ts and content/site-settings.ts in red, and suggests
+   the right field names as you type.
+   ===================================================================== */
+
+/** One artwork inside a collection. */
+export type Artwork = {
+  /** The artwork's name, e.g. "Peacock Mandala". */
+  title: string;
+  /** Photo file name inside public/images/collections/<collection id>/, e.g. "peacock-mandala.jpg". */
+  image: string;
+  /** A sentence or two about the piece (optional). */
+  description?: string;
+  /** Short facts: size, materials, price… (optional). */
+  details?: string;
+  /** true = show this piece in the homepage "Trending" section. */
+  trending?: boolean;
+};
+
+/** One collection (category), e.g. Lippan Art. */
+export type Collection = {
+  /** Lowercase-with-hyphens name. Must match the photo folder name. */
+  id: string;
+  /** The name visitors see. */
+  name: string;
+  /** Small label on the card photo, e.g. "Mural Art". */
+  tag?: string;
+  /** Shown on the homepage card and at the top of the collection page. */
+  description?: string;
+  /** Cover photo file name (default "cover.jpg"). */
+  cover?: string;
+  /** Which part of the cover photo stays visible: "center", "top", "center top"… */
+  coverFocus?: string;
+  /** true = card shows "Peek Preview" and the page invites people to the Collector's Circle. */
+  comingSoon?: boolean;
+  /** true = hide this collection everywhere without deleting it. */
+  hidden?: boolean;
+  /** The artworks in this collection, in display order. */
+  artworks: Artwork[];
+};
+
+export type SiteSettings = {
+  contact: {
+    whatsapp: string;
+    email: string;
+    instagram: string;
+  };
+  messages: {
+    general: string;
+    collection: string;
+    artwork: string;
+    commission: string;
+    emailSubject: string;
+  };
+  brand: {
+    name: string;
+    logoImage: string;
+    tagline: string;
+    footerLabel: string;
+    seoTitle: string;
+    seoDescription: string;
+  };
+  navigation: {
+    home: string;
+    collections: string;
+    allCollections: string;
+    commissions: string;
+    about: string;
+    contact: string;
+  };
+  home: {
+    hero: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      primaryButton: string;
+      secondaryButton: string;
+      highlights: string[];
+      image: string;
+      imageFocus: string;
+      imageCaption: string;
+      imageTag: string;
+      badgeLabel: string;
+      badgeText: string;
+    };
+    collections: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      exploreLabel: string;
+      previewLabel: string;
+    };
+    trending: {
+      show: boolean;
+      collectionId: string;
+      maxItems: number;
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      badge: string;
+      viewLabel: string;
+      viewAllLabel: string;
+      viewAllText: string;
+    };
+    philosophy: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      quote: string;
+      buttonLabel: string;
+      buttonLink: string;
+      image: string;
+      imageFocus: string;
+      badgeLabel: string;
+      badgeText: string;
+    };
+    collectorsCircle: {
+      eyebrow: string;
+      title: string;
+      text: string;
+      placeholder: string;
+      button: string;
+      finePrint: string;
+      emailSubject: string;
+      emailBody: string;
+      thankYou: string;
+    };
+  };
+  collectionPage: {
+    breadcrumbHome: string;
+    breadcrumbCollections: string;
+    pieceSingular: string;
+    piecePlural: string;
+    askWhatsapp: string;
+    askEmail: string;
+    enquireButton: string;
+    photoComingSoon: string;
+    emptyTitle: string;
+    emptyText: string;
+    otherCollectionsTitle: string;
+  };
+  contactPage: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    whatsappTitle: string;
+    whatsappText: string;
+    whatsappButton: string;
+    emailTitle: string;
+    emailText: string;
+    emailButton: string;
+    notSetYet: string;
+    instagramText: string;
+    commissionsEyebrow: string;
+    commissionsTitle: string;
+    commissionsText: string;
+    commissionsWhatsapp: string;
+    commissionsEmail: string;
+  };
+  notFound: {
+    title: string;
+    text: string;
+    button: string;
+  };
+  footer: {
+    quickLinksTitle: string;
+    collectionsTitle: string;
+    contactTitle: string;
+    bespokeTitle: string;
+    bespokeText: string;
+    copyright: string;
+    bottomLinks: { label: string; link: string }[];
+  };
+};
+
+/* ---------- Data prepared by the website (you don't write these) ---------- */
+
+/** A photo after checking whether the file really exists. */
+export type Img = {
+  /** Web address of the photo, or null if the file is missing. */
+  src: string | null;
+  /** Where the photo should be saved (shown in placeholders while previewing). */
+  expected: string;
+};
+
+export type ResolvedArtwork = {
+  slug: string;
+  title: string;
+  description: string;
+  details: string;
+  trending: boolean;
+  image: Img;
+};
+
+export type ResolvedCollection = {
+  id: string;
+  name: string;
+  tag: string;
+  description: string;
+  comingSoon: boolean;
+  cover: Img;
+  coverFocus: string;
+  href: string;
+  artworks: ResolvedArtwork[];
+};

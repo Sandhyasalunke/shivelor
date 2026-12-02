@@ -1,8 +1,0 @@
-Put your "Lippan Art" photos in this folder.
-
-  cover.jpg   the photo shown on the "Lippan Art" card on the homepage
-  any-name.jpg  one photo per artwork, e.g. peacock-mandala.jpg
-                (lowercase, no spaces — use hyphens instead)
-
-Then add each artwork to content/catalogue.js inside the "lippan-art" collection.
-Full step-by-step help: WEBSITE_UPDATE_GUIDE.md (section 2)

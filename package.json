@@ -1,0 +1,26 @@
+{
+  "name": "shivelor",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Shivelor — handmade art & thoughtful gifts catalogue",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "python3 -m http.server 4000 --bind 127.0.0.1 --directory out",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

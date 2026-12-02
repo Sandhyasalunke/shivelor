@@ -1,0 +1,65 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.6vw, 40px);
+}
+.card {
+  container-type: inline-size; /* lets the card adapt to its own width */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid rgb(231 224 233 / 0.8);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--panel); }
+.media img { transition: transform 0.7s ease; }
+.card:hover .media img { transform: scale(1.045); }
+.tag { position: absolute; top: 12px; left: 12px; }
+.body { flex: 1; display: flex; flex-direction: column; padding: 24px 24px 20px; }
+.title { font-size: 21px; font-weight: 600; }
+.desc {
+  margin: 12px 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.link {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.link svg { transition: translate 0.25s; }
+.card:hover .link { color: var(--plum-700); }
+.card:hover .link svg { translate: 3px 0; }
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Small cards (2 per row on phones): image-led, compact text */
+@container (max-width: 240px) {
+  .media { aspect-ratio: 1 / 1; }
+  .tag { top: 8px; left: 8px; padding: 5px 8px; font-size: 8px; letter-spacing: 0.1em; }
+  .body { padding: 13px 13px 12px; }
+  .title { font-size: 16px; line-height: 1.2; }
+  .desc { display: none; }
+  .link { margin-top: 10px; padding-top: 0; border-top: 0; font-size: 12px; color: var(--mauve); }
+}
+@media (max-width: 640px) {
+  .card { border-radius: 14px; }
+}

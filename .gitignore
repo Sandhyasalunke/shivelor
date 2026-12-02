@@ -1,7 +1,17 @@
-# Computer-generated files that should not go into the repository
+# Installed packages (re-created by `npm install`)
+node_modules/
+
+# Build output (re-created by `npm run build`)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Computer-generated files
 .DS_Store
 Thumbs.db
 desktop.ini
 *.log
-node_modules/
+npm-debug.log*
 .vscode/
+.env*.local

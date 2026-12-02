@@ -1,0 +1,11 @@
+Put your "Blooming Bouquets" photos in this folder (public/images/collections/blooming-bouquets/).
+
+  cover.jpg     the photo shown on the "Blooming Bouquets" card on the homepage
+  any-name.jpg  one photo per artwork, e.g. peacock-mandala.jpg
+                (lowercase, no spaces — use hyphens instead)
+
+Then add each artwork to content/catalogue.ts inside the "blooming-bouquets" collection.
+To show a bouquet in the homepage "Trending Bouquets" section, add
+  trending: true,
+to that bouquet in content/catalogue.ts.
+Full step-by-step help: WEBSITE_UPDATE_GUIDE.md (section 6)
