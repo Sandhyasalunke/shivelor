@@ -144,6 +144,3 @@
   .nav { display: none; }
   .actions .menuToggle { display: inline-grid; }
 }
-@media (max-width: 640px) {
-  .actions .mail { display: none; }
-}

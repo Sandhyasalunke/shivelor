@@ -196,7 +196,6 @@ published website, visitors see "Photograph coming soon" instead.
 
 **What this changes automatically:**
 
-- the WhatsApp button and email icon at the top of every page,
 - the WhatsApp and Email buttons in the phone menu,
 - the **Enquire** button on every artwork and every Trending Bouquet,
 - the "Ask on WhatsApp" and "Email Us" buttons on collection pages,
