@@ -287,7 +287,7 @@ public/images/collections/blooming-bouquets/cover.jpg
 So one photo does two jobs: the top of the homepage *and* the Blooming
 Bouquets card. Until that photo is added, the frame shows your **first
 Trending bouquet** (section 7). Clicking the frame opens the Blooming
-Bouquets collection. The maroon tab on the photo says **Trending**.
+Bouquets collection.
 
 Best shape: landscape (about 5 : 4).
 
@@ -611,7 +611,7 @@ Use **Ctrl + F** (Mac: **Cmd + F**) to search for the words you want to change.
 | Menu words (Home, Collections, Commissions…)           | `site-settings.ts`   | `navigation:`                     |
 | "Art that stays with you." and the text below          | `site-settings.ts`   | `home:` → `hero:`                 |
 | The three points under the hero                        | `site-settings.ts`   | `hero:` → `highlights:`           |
-| "Blooming Bouquets" caption, "Everlasting" label, maroon "Trending" tab on the top photo | `site-settings.ts` | `hero:` → `imageCaption`, `imageTag`, `badgeText` |
+| "Blooming Bouquets" caption and "Everlasting" label on the top photo | `site-settings.ts` | `hero:` → `imageCaption`, `imageTag` |
 | "Explore Our Creations" heading                        | `site-settings.ts`   | `home:` → `collections:`          |
 | "Trending Bouquets" section                            | `site-settings.ts`   | `home:` → `trending:`             |
 | "More than just art." section, quote, button           | `site-settings.ts`   | `home:` → `philosophy:`           |

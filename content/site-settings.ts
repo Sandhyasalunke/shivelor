@@ -107,10 +107,9 @@ export const settings: SiteSettings = {
       imageTag: "Everlasting",
       // Where visitors go when they click the photo
       imageLink: "/collections/blooming-bouquets/",
-      // The maroon tab on the photo. badgeLabel is the small line above it
-      // (leave "" for none).
+      // OPTIONAL maroon tab on the photo. Leave both as "" for no tab.
       badgeLabel: "",
-      badgeText: "Trending",
+      badgeText: "",
     },
 
     // The collection cards section
@@ -132,7 +131,7 @@ export const settings: SiteSettings = {
       eyebrow: "Trending Now",
       title: "Trending Bouquets",
       subtitle: "Everlasting blooms our collectors are loving this season.",
-      badge: "Trending",
+      badge: "",                          // OPTIONAL small maroon label on each card ("" = none)
       viewLabel: "View Bouquet",
       viewAllLabel: "View all bouquets",
       viewAllText: "Explore the full Blooming Bouquets collection",

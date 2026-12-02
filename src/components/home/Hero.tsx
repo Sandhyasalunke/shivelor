@@ -41,7 +41,7 @@ export function Hero() {
         )}
       </div>
 
-      <div className={styles.visual}>
+      <div className={[styles.visual, h.badgeText && styles.hasBadge].filter(Boolean).join(" ")}>
         <figure className={styles.frame}>
           {h.imageLink ? (
             <Link href={h.imageLink} className={styles.media} aria-label={h.imageCaption || "View collection"}>

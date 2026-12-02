@@ -42,8 +42,7 @@ a.media:hover img { scale: 1.03; }
   justify-content: space-between;
   gap: 12px;
   margin-top: 12px;
-  /* leaves room on the left for the maroon "Trending" tab */
-  padding: 11px 14px 11px 170px;
+  padding: 11px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   font-family: var(--serif);
@@ -51,6 +50,8 @@ a.media:hover img { scale: 1.03; }
   font-size: 15.5px;
   color: var(--text);
 }
+/* when a maroon tab is shown, leave room for it on the left */
+.hasBadge .caption { padding-left: 170px; }
 .badge {
   position: absolute;
   left: -26px;
@@ -75,7 +76,7 @@ a.media:hover img { scale: 1.03; }
 .badge strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
 
 @media (max-width: 1240px) {
-  .caption { padding-left: 14px; }
+  .hasBadge .caption { padding-left: 14px; }
   .badge { bottom: auto; top: -22px; left: -18px; }
 }
 @media (max-width: 960px) {

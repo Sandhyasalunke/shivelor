@@ -40,9 +40,11 @@ export function Trending() {
               <article className={styles.card}>
                 <Link href={href} className={styles.media} aria-label={`${t.viewLabel}: ${a.title}`}>
                   <Photo image={a.image} alt={a.title} fit="contain" />
-                  <span className={`pill pill--plum ${styles.badge}`}>
-                    <Icon name="sparkle" size={11} /> {t.badge}
-                  </span>
+                  {t.badge && (
+                    <span className={`pill pill--plum ${styles.badge}`}>
+                      <Icon name="sparkle" size={11} /> {t.badge}
+                    </span>
+                  )}
                   <span className={styles.rank} aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
