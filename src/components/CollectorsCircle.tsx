@@ -11,12 +11,14 @@ type Props = {
   text: SiteSettings["home"]["collectorsCircle"];
   email: string;
   whatsappNumber: string;
+  /** A WhatsApp Business link, used when only a link (no number) was given. */
+  whatsappDirect?: string;
 };
 
 /* The dark "Collector's Circle" sign-up panel.
    There is no mailing-list service: pressing "Notify Me" opens the visitor's
    email app with a ready-made message addressed to you. */
-export function CollectorsCircle({ text, email, whatsappNumber }: Props) {
+export function CollectorsCircle({ text, email, whatsappNumber, whatsappDirect }: Props) {
   const inputId = useId();
   const [status, setStatus] = useState("");
 
@@ -35,6 +37,8 @@ export function CollectorsCircle({ text, email, whatsappNumber }: Props) {
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(body)}`;
     } else if (whatsappNumber) {
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+    } else if (whatsappDirect) {
+      window.open(whatsappDirect, "_blank", "noopener,noreferrer");
     } else {
       setStatus("Thank you! Sign-ups open very soon.");
     }

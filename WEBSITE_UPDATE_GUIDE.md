@@ -178,9 +178,16 @@ published website, visitors see "Photograph coming soon" instead.
 
    *(These are made-up examples. Use your real details.)*
 
-   - **WhatsApp:** include the country code (+91 for India). Spaces and the +
-     sign are fine. If you type only a 10-digit mobile number, the website
-     adds +91 automatically.
+   - **WhatsApp:** your number with the country code (+91 for India). Spaces
+     and the + sign are fine. If you type only a 10-digit mobile number, the
+     website adds +91 automatically.
+     **Or paste your WhatsApp link** instead, any of these work:
+     `"https://wa.me/919876543210"`, or a WhatsApp Business link such as
+     `"https://wa.me/message/ABC123"` (WhatsApp Business app → Settings →
+     Business tools → Short link).
+     Either way, **every WhatsApp button on the website opens a chat with
+     you**: on a phone it opens the WhatsApp app; on a computer it opens
+     WhatsApp Web.
    - **Email:** your full email address.
    - **Instagram:** optional. Write your username **without** the @. Leave it
      as `""` to hide Instagram from the website.

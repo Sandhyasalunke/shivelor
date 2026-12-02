@@ -1,14 +1,28 @@
 import { settings } from "@content/site-settings";
 import { fill } from "./text";
+import { formatWhatsapp, parseWhatsapp } from "./whatsapp";
 
 /** Used when a contact detail has not been added yet. */
 export const CONTACT_PAGE = "/contact/";
 
-/** WhatsApp number as digits only, with country code (e.g. "919876543210"). */
+/** WhatsApp number as digits only, with country code (e.g. "919876543210"), or "". */
 export function whatsappNumber(): string {
-  let digits = settings.contact.whatsapp.replace(/\D/g, "").replace(/^0+/, "");
-  if (digits.length === 10) digits = `91${digits}`; // Indian mobile typed without +91
-  return digits.length >= 8 ? digits : "";
+  return parseWhatsapp(settings.contact.whatsapp).number;
+}
+
+/** A WhatsApp link used exactly as given (e.g. a Business "wa.me/message/…" link), or "". */
+export function whatsappDirectLink(): string {
+  return parseWhatsapp(settings.contact.whatsapp).link;
+}
+
+/** true once a WhatsApp number or link has been added. */
+export function hasWhatsapp(): boolean {
+  return Boolean(whatsappNumber() || whatsappDirectLink());
+}
+
+/** The number as shown on the website ("" if only a link was given). */
+export function whatsappDisplay(): string {
+  return formatWhatsapp(settings.contact.whatsapp);
 }
 
 export function emailAddress(): string {
@@ -31,8 +45,10 @@ export type ContactLink = { href: string; external: boolean };
 /** Link that opens WhatsApp with a message already typed. */
 export function whatsappLink(text: string): ContactLink {
   const number = whatsappNumber();
-  if (!number) return { href: CONTACT_PAGE, external: false };
-  return { href: `https://wa.me/${number}?text=${encodeURIComponent(text)}`, external: true };
+  if (number) return { href: `https://wa.me/${number}?text=${encodeURIComponent(text)}`, external: true };
+  const direct = whatsappDirectLink();
+  if (direct) return { href: direct, external: true }; // Business links carry their own message
+  return { href: CONTACT_PAGE, external: false };
 }
 
 /** Link that opens the visitor's email app with subject + message. */

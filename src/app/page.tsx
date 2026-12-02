@@ -6,7 +6,7 @@ import { Philosophy } from "@/components/home/Philosophy";
 import { Trending } from "@/components/home/Trending";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getCollections } from "@/lib/catalogue";
-import { emailAddress, whatsappNumber } from "@/lib/contact";
+import { emailAddress, whatsappDirectLink, whatsappNumber } from "@/lib/contact";
 
 export default function HomePage() {
   const c = settings.home.collections;
@@ -27,7 +27,7 @@ export default function HomePage() {
 
       <section className="section" id="collectors-circle">
         <div className="container">
-          <CollectorsCircle text={settings.home.collectorsCircle} email={emailAddress()} whatsappNumber={whatsappNumber()} />
+          <CollectorsCircle text={settings.home.collectorsCircle} email={emailAddress()} whatsappNumber={whatsappNumber()} whatsappDirect={whatsappDirectLink()} />
         </div>
       </section>
     </>

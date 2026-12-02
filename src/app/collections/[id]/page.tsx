@@ -10,7 +10,7 @@ import { Icon } from "@/components/Icon";
 import { Mandala } from "@/components/Mandala";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getCollection, getCollectionLinks, getCollections } from "@/lib/catalogue";
-import { emailAddress, emailLink, linkProps, message, whatsappLink, whatsappNumber } from "@/lib/contact";
+import { emailAddress, whatsappDirectLink, emailLink, linkProps, message, whatsappLink, whatsappNumber } from "@/lib/contact";
 import styles from "./collection.module.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -97,7 +97,7 @@ export default async function CollectionPage({ params }: Params) {
           />
         ) : collection.comingSoon ? (
           <div className={styles.narrow}>
-            <CollectorsCircle text={settings.home.collectorsCircle} email={emailAddress()} whatsappNumber={whatsappNumber()} />
+            <CollectorsCircle text={settings.home.collectorsCircle} email={emailAddress()} whatsappNumber={whatsappNumber()} whatsappDirect={whatsappDirectLink()} />
           </div>
         ) : (
           <div className={styles.empty}>

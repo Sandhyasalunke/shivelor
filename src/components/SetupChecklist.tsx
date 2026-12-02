@@ -4,7 +4,7 @@
 import { catalogue } from "@content/catalogue";
 import { settings } from "@content/site-settings";
 import { getCollections } from "@/lib/catalogue";
-import { emailAddress, whatsappNumber } from "@/lib/contact";
+import { emailAddress, hasWhatsapp } from "@/lib/contact";
 import { imageSizeKB, resolveImage } from "@/lib/images";
 import { slugify } from "@/lib/text";
 import type { Img } from "@/lib/types";
@@ -12,7 +12,7 @@ import styles from "./SetupChecklist.module.css";
 
 export function SetupChecklist() {
   const todo: string[] = [];
-  if (!whatsappNumber()) todo.push("Add your WhatsApp number in content/site-settings.ts → whatsapp");
+  if (!hasWhatsapp()) todo.push("Add your WhatsApp number or link in content/site-settings.ts → whatsapp");
   if (!emailAddress()) todo.push("Add your email address in content/site-settings.ts → email");
 
   const collections = getCollections();

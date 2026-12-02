@@ -25,8 +25,11 @@ export const settings: SiteSettings = {
      1. YOUR CONTACT DETAILS
      ------------------------------------------------------------------ */
   contact: {
-    // Your WhatsApp number, with country code. Example: "+91 98765 43210"
-    // Spaces and the + sign are fine. Leave it as "" until you add it.
+    // Your WhatsApp number with country code, e.g. "+91 98765 43210"
+    //   OR paste your WhatsApp link, e.g. "https://wa.me/919876543210"
+    //   (a WhatsApp Business link like "https://wa.me/message/ABC123" also works).
+    // Every WhatsApp button on the website will then open a chat with you.
+    // Leave it as "" until you add it.
     whatsapp: "",
 
     // Your email address. Example: "hello@shivelor.com"
@@ -89,7 +92,7 @@ export const settings: SiteSettings = {
       title: "Art that stays with you.",
       text: "Discover thoughtful handmade creations, artistic treasures, and meaningful gifts made with love.",
       primaryButton: "Explore Our Collections",
-      secondaryButton: "Discover Our Story",
+      secondaryButton: "",  // OPTIONAL italic link to the About section ("" = none)
       highlights: [
         "Handcrafted in Small Batches",
         "Bespoke Personalization",

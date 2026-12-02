@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { settings } from "@content/site-settings";
 import { getCollectionLinks } from "@/lib/catalogue";
-import { emailAddress, emailLink, instagramHandle, linkProps, message, whatsappLink, whatsappNumber } from "@/lib/contact";
+import { emailAddress, emailLink, hasWhatsapp as whatsappAdded, instagramHandle, linkProps, message, whatsappDisplay, whatsappLink } from "@/lib/contact";
 import { fill } from "@/lib/text";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -10,7 +10,8 @@ import styles from "./SiteFooter.module.css";
 export function SiteFooter() {
   const { footer, navigation: nav, brand } = settings;
   const email = emailAddress();
-  const hasWhatsapp = Boolean(whatsappNumber());
+  const hasWhatsapp = whatsappAdded();
+  const waShown = whatsappDisplay();
   const ig = instagramHandle();
   const hasContact = Boolean(email || hasWhatsapp || ig);
 
@@ -57,7 +58,7 @@ export function SiteFooter() {
               {hasWhatsapp && (
                 <li>
                   <a {...linkProps(whatsappLink(message("general")))}>
-                    <Icon name="whatsapp" size={18} /> <span>WhatsApp: {settings.contact.whatsapp}</span>
+                    <Icon name="whatsapp" size={18} /> <span>{waShown ? `WhatsApp: ${waShown}` : "WhatsApp"}</span>
                   </a>
                 </li>
               )}

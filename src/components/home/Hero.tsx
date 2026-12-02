@@ -28,9 +28,11 @@ export function Hero() {
           <a className="btn btn-primary" href="#collections">
             {h.primaryButton} <Icon name="arrow" size={18} className="btn-arrow" />
           </a>
-          <a className="link-serif" href="#about">
-            {h.secondaryButton} <Icon name="arrow" size={16} />
-          </a>
+          {h.secondaryButton && (
+            <a className="link-serif" href="#about">
+              {h.secondaryButton} <Icon name="arrow" size={16} />
+            </a>
+          )}
         </div>
         {h.highlights.length > 0 && (
           <ul className={styles.highlights}>
