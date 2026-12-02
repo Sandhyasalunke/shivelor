@@ -1,0 +1,8 @@
+Put your "Gifts for Him" photos in this folder.
+
+  cover.jpg   the photo shown on the "Gifts for Him" card on the homepage
+  any-name.jpg  one photo per artwork, e.g. peacock-mandala.jpg
+                (lowercase, no spaces — use hyphens instead)
+
+Then add each artwork to content/catalogue.js inside the "gifts-for-him" collection.
+Full step-by-step help: WEBSITE_UPDATE_GUIDE.md (section 2)

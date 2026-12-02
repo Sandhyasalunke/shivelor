@@ -1,0 +1,7 @@
+# Computer-generated files that should not go into the repository
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+node_modules/
+.vscode/

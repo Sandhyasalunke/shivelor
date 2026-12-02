@@ -1,0 +1,8 @@
+Photos for the homepage go in this folder:
+
+  hero.jpg         the large framed photo at the top of the homepage
+  philosophy.jpg   the tall photo in the "More than just art" section
+  logo.png         (optional) your logo — see content/site-settings.js -> brand -> logoImage
+
+File names must match exactly (lowercase .jpg).
+Full help: WEBSITE_UPDATE_GUIDE.md

@@ -1,0 +1,8 @@
+Put your "Coming Soon" photos in this folder.
+
+  cover.jpg   the photo shown on the "Coming Soon" card on the homepage
+  any-name.jpg  one photo per artwork, e.g. peacock-mandala.jpg
+                (lowercase, no spaces — use hyphens instead)
+
+Then add each artwork to content/catalogue.js inside the "coming-soon" collection.
+Full step-by-step help: WEBSITE_UPDATE_GUIDE.md (section 2)
