@@ -512,12 +512,7 @@ export const catalogue: Collection[] = [
         description: "A round lilac and white bunny with button eyes, on a pearl strap.",
       },
 
-      // ── Photo frame keychains ──
-      {
-        title: "Blue Flower Photo Frame Keychain",
-        image: "k26.png",
-        description: "A little photo frame with a soft white border and two blue flowers, on a gold clasp.",
-      },
+      // ── Photo frame keychain ──
       {
         title: "Yellow Bow Photo Frame Keychain",
         image: "k27.png",
