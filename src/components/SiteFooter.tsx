@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { settings } from "@content/site-settings";
 import { getCollectionLinks } from "@/lib/catalogue";
-import { emailAddress, emailLink, hasWhatsapp as whatsappAdded, instagramHandle, linkProps, message, whatsappDisplay, whatsappLink } from "@/lib/contact";
+import { emailAddress, emailLink, hasWhatsapp as whatsappAdded, instagramHandle, linkProps, message, whatsappLink } from "@/lib/contact";
 import { fill } from "@/lib/text";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -11,7 +11,6 @@ export function SiteFooter() {
   const { footer, navigation: nav, brand } = settings;
   const email = emailAddress();
   const hasWhatsapp = whatsappAdded();
-  const waShown = whatsappDisplay();
   const ig = instagramHandle();
   const hasContact = Boolean(email || hasWhatsapp || ig);
 
@@ -58,7 +57,7 @@ export function SiteFooter() {
               {hasWhatsapp && (
                 <li>
                   <a {...linkProps(whatsappLink(message("general")))}>
-                    <Icon name="whatsapp" size={18} /> <span>{waShown ? `WhatsApp: ${waShown}` : "WhatsApp"}</span>
+                    <Icon name="whatsapp" size={18} /> <span>{settings.contactPage.whatsappButton}</span>
                   </a>
                 </li>
               )}
@@ -73,10 +72,12 @@ export function SiteFooter() {
           ) : (
             <p className={styles.links}><Link href="/contact/">{nav.contact} →</Link></p>
           )}
-          <div className={styles.bespoke}>
-            <b>{footer.bespokeTitle}</b>
-            <span>{footer.bespokeText}</span>
-          </div>
+          {(footer.bespokeTitle || footer.bespokeText) && (
+            <div className={styles.bespoke}>
+              {footer.bespokeTitle && <b>{footer.bespokeTitle}</b>}
+              {footer.bespokeText && <span>{footer.bespokeText}</span>}
+            </div>
+          )}
         </div>
       </div>
 

@@ -28,13 +28,3 @@ export function parseWhatsapp(value: string): WhatsappSetting {
   if (digits.length === 10) digits = `91${digits}`; // Indian mobile typed without +91
   return { number: digits.length >= 8 ? digits : "", link: "" };
 }
-
-/** How the number is shown on the website ("" when only a link was given). */
-export function formatWhatsapp(value: string): string {
-  const raw = (value ?? "").trim();
-  const { number } = parseWhatsapp(raw);
-  if (!number) return "";
-  if (!LINK.test(raw) && !/^https?:\/\//i.test(raw)) return raw; // show it as you typed it
-  if (number.startsWith("91") && number.length === 12) return `+91 ${number.slice(2, 7)} ${number.slice(7)}`;
-  return `+${number}`;
-}

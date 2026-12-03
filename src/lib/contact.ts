@@ -1,6 +1,6 @@
 import { settings } from "@content/site-settings";
 import { fill } from "./text";
-import { formatWhatsapp, parseWhatsapp } from "./whatsapp";
+import { parseWhatsapp } from "./whatsapp";
 
 /** Used when a contact detail has not been added yet. */
 export const CONTACT_PAGE = "/contact/";
@@ -20,10 +20,6 @@ export function hasWhatsapp(): boolean {
   return Boolean(whatsappNumber() || whatsappDirectLink());
 }
 
-/** The number as shown on the website ("" if only a link was given). */
-export function whatsappDisplay(): string {
-  return formatWhatsapp(settings.contact.whatsapp);
-}
 
 export function emailAddress(): string {
   return settings.contact.email.trim();

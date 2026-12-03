@@ -102,7 +102,7 @@ export const settings: SiteSettings = {
       // It uses the Blooming Bouquets cover photo. If that photo isn't added
       // yet, it shows your first Trending bouquet instead.
       // To use a different photo, change this path, e.g. "images/site/hero.jpg"
-      image: "images/collections/blooming-bouquets/cover.jpg",
+      image: "images/collections/blooming-bouquets/home.png",
       // Which part of the photo to keep in view: "center", "top", "bottom",
       // "left", "right", or a mix such as "center top".
       imageFocus: "center",
@@ -225,8 +225,9 @@ export const settings: SiteSettings = {
     quickLinksTitle: "Quick Links",
     collectionsTitle: "Artisan Collections",
     contactTitle: "Contact Us",
-    bespokeTitle: "Bespoke Orders",
-    bespokeText: "Crafting individual personalized artifacts on prior commission.",
+    // OPTIONAL small box under "Contact Us" in the footer. Leave both "" for no box.
+    bespokeTitle: "",
+    bespokeText: "",
     // {year} becomes the current year automatically
     copyright: "© {year} Shivelor. All rights reserved. Handcrafted with love & devotion.",
     // OPTIONAL links at the bottom right, for example when you have a

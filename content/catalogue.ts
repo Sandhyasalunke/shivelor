@@ -79,39 +79,128 @@ export const catalogue: Collection[] = [
     name: "Blooming Bouquets",
     tag: "Everlasting",
     description: "Handmade botanical arrangements crafted from spun yarn, delicate origami papers, and dried florals that never fade.",
-    cover: "cover.jpg",
+    cover: "b1.png",          // the photo on the "Blooming Bouquets" card
+    coverFocus: "center 40%", // keeps the flowers in view on the card
     artworks: [
-      // ▼ EXAMPLES: replace these with your real bouquets ▼
       // "trending: true" puts a bouquet in the homepage "Trending Bouquets" section.
+      // Add size or price to any bouquet with   details: "...",
+
+      // ── Trending (shown on the homepage, in this order) ──
       {
-        title: "Example Bouquet 1",
-        image: "example-1.jpg",
-        description: "Replace this with a short description of the bouquet.",
-        details: "Size · Materials",
+        title: "Pink Tulip Grand Bouquet",
+        image: "b7.png",
+        description: "A full bunch of soft pink tulips layered in blush wrapping.",
         trending: true,
       },
       {
-        title: "Example Bouquet 2",
-        image: "example-2.jpg",
-        description: "Replace this with a short description of the bouquet.",
-        details: "Size · Materials",
+        title: "Golden Sunflower Bouquet",
+        image: "b3.png",
+        description: "Bright sunflowers and little white daisies in warm latte wrapping.",
         trending: true,
       },
       {
-        title: "Example Bouquet 3",
-        image: "example-3.jpg",
-        description: "Replace this with a short description of the bouquet.",
-        details: "Size · Materials",
+        title: "Photo Memory Bouquet",
+        image: "b9.png",
+        description: "Pink lilies with your favourite printed photos tucked in between the blooms.",
         trending: true,
       },
       {
-        title: "Example Bouquet 4",
-        image: "example-4.jpg",
-        description: "Replace this with a short description of the bouquet.",
-        details: "Size · Materials",
+        title: "Midnight Burgundy Bouquet",
+        image: "b21.png",
+        description: "Deep burgundy lilies in black and gold wrapping, finished with a white bow.",
         trending: true,
       },
-      // ▲ EXAMPLES END ▲
+      {
+        title: "Chocolate & Lily Bouquet",
+        image: "b11.png",
+        description: "White lilies, a little teddy and favourite chocolates, all in one bouquet.",
+        trending: true,
+      },
+      {
+        title: "Blue Plush Bouquet",
+        image: "b4.png",
+        description: "A cuddly plush friend among blue lilies and berries, wrapped in sky blue.",
+        trending: true,
+      },
+      {
+        title: "Velvet Sunflower Bouquet",
+        image: "b16.png",
+        description: "Large golden sunflowers with white blossoms in printed paper wrapping.",
+        trending: true,
+      },
+      {
+        title: "Superhero Plush Bouquet",
+        image: "b13.png",
+        description: "A superhero plush with bold red and blue blooms in navy wrapping.",
+        trending: true,
+      },
+
+      // ── More bouquets (shown on the Blooming Bouquets page) ──
+      {
+        title: "Blush Tulip Bouquet",
+        image: "b1.png",
+        description: "Soft pink tulips in blush and ivory wrapping, tied with a satin ribbon.",
+      },
+      {
+        title: "Lily & Sunflower Garden Bouquet",
+        image: "b2.png",
+        description: "Pink lilies, sunflowers and white daisies in a soft peach wrap.",
+      },
+      {
+        title: "Sunflower & Daisy Bouquet",
+        image: "b6.png",
+        description: "Sunny sunflowers and daisies in ivory wrapping with a yellow satin bow.",
+      },
+      {
+        title: "Red Tulips for Mum",
+        image: "b5.png",
+        description: "Deep red tulips in cream wrapping, with a note for Mum.",
+      },
+      {
+        title: "Pink Tulips with Love Note",
+        image: "b14.png",
+        description: "Pink tulips in a pleated blush wrap with a short love note.",
+      },
+      {
+        title: "Single Red Tulip",
+        image: "b8.png",
+        description: "One deep red tulip in a slim black wrap. Simple and elegant.",
+      },
+      {
+        title: "Twin Photo Bouquets",
+        image: "b10.png",
+        description: "A pair of small bouquets filled with printed photos, in gingham blue and peach.",
+      },
+      {
+        title: "Pastel Photo Bouquet",
+        image: "b15.png",
+        description: "Pastel lilies, roses and daisies with your printed photos.",
+      },
+      {
+        title: "Pink Plush Bouquet",
+        image: "b12.png",
+        description: "A plush kitty among pink blooms and hearts, finished with pearls.",
+      },
+      {
+        title: "Burgundy Lily Love Bouquet",
+        image: "b17.png",
+        description: "Burgundy lilies and tulips in ivory wrapping with a love note.",
+      },
+      {
+        title: "Rustic Burgundy Bouquet",
+        image: "b18.png",
+        description: "Burgundy lilies and tulips with pearl centres in kraft wrapping.",
+      },
+      {
+        title: "Birthday Burgundy Bouquet",
+        image: "b20.png",
+        description: "Burgundy tulips and lilies with a Happy Birthday card.",
+      },
+      {
+        title: "Leopard Lily Bouquet",
+        image: "b19.png",
+        description: "A leopard-print lily, a soft tan tulip and a little heart, tied with gold ribbon.",
+      },
     ],
   },
 

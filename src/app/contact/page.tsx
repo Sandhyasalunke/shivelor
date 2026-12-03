@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { settings } from "@content/site-settings";
 import { Icon } from "@/components/Icon";
 import { CirclePattern } from "@/components/Mandala";
-import { emailAddress, emailLink, hasWhatsapp, instagramHandle, linkProps, message, whatsappDisplay, whatsappLink } from "@/lib/contact";
+import { emailAddress, emailLink, hasWhatsapp, instagramHandle, linkProps, message, whatsappLink } from "@/lib/contact";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -16,6 +16,7 @@ export default function ContactPage() {
   const mail = emailLink(settings.messages.emailSubject, message("general"));
   const email = emailAddress();
   const ig = instagramHandle();
+  const waOn = hasWhatsapp();
 
   return (
     <>
@@ -32,15 +33,8 @@ export default function ContactPage() {
               <Icon name="whatsapp" size={24} />
             </span>
             <h2>{c.whatsappTitle}</h2>
-            {hasWhatsapp() ? (
-              whatsappDisplay() && (
-                <a className={styles.value} {...linkProps(wa)}>
-                  {whatsappDisplay()}
-                </a>
-              )
-            ) : (
-              <span className={styles.muted}>{c.notSetYet}</span>
-            )}
+            {/* Your number is never printed on the page; the button opens the chat */}
+            {!waOn && <span className={styles.muted}>{c.notSetYet}</span>}
             <p>{c.whatsappText}</p>
             <a className="btn btn-primary" {...linkProps(wa)}>
               <Icon name="whatsapp" /> {c.whatsappButton}
