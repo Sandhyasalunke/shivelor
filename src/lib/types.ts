@@ -15,8 +15,27 @@ export type Artwork = {
   description?: string;
   /** Short facts: size, materials, price… (optional). */
   details?: string;
-  /** true = show this piece in the homepage "Trending" section. */
-  trending?: boolean;
+  /** Show this piece in the homepage "Trending" section: true, or a number (1, 2, 3…) for its place there. */
+  trending?: boolean | number;
+};
+
+/** A smaller collection inside a collection, e.g. "Mini Blooms" inside Blooming Bouquets.
+    It gets its own page; its photos stay in the main collection's folder. */
+export type Subcollection = {
+  /** Lowercase-with-hyphens name, used in the page address, e.g. "mini-blooms". */
+  id: string;
+  /** The name visitors see. */
+  name: string;
+  /** Small label above the name on its card, e.g. "Small bouquets" (optional). */
+  tag?: string;
+  /** A sentence on its card (optional). */
+  description?: string;
+  /** Photo on its card (default: its first artwork photo). */
+  cover?: string;
+  /** Which part of the card photo stays visible: "center", "top"… */
+  coverFocus?: string;
+  /** The artworks in it, in display order. */
+  artworks: Artwork[];
 };
 
 /** One collection (category), e.g. Lippan Art. */
@@ -37,8 +56,11 @@ export type Collection = {
   comingSoon?: boolean;
   /** true = hide this collection everywhere without deleting it. */
   hidden?: boolean;
-  /** The artworks in this collection, in display order. */
-  artworks: Artwork[];
+  /** The artworks in this collection, in display order.
+      (Leave this out when the collection has subcollections: their artworks go inside them.) */
+  artworks?: Artwork[];
+  /** OPTIONAL: split the collection into smaller ones, each with its own page. */
+  subcollections?: Subcollection[];
 };
 
 export type SiteSettings = {
@@ -130,10 +152,6 @@ export type SiteSettings = {
     };
   };
   collectionPage: {
-    breadcrumbHome: string;
-    breadcrumbCollections: string;
-    pieceSingular: string;
-    piecePlural: string;
     askWhatsapp: string;
     askEmail: string;
     enquireButton: string;
@@ -141,6 +159,7 @@ export type SiteSettings = {
     emptyTitle: string;
     emptyText: string;
     otherCollectionsTitle: string;
+    switchLabel: string;
   };
   contactPage: {
     eyebrow: string;
@@ -192,7 +211,22 @@ export type ResolvedArtwork = {
   description: string;
   details: string;
   trending: boolean;
+  /** Place in the Trending section (1 = first); 0 = no number given. */
+  trendingOrder: number;
+  /** Link that opens this piece on its page, e.g. /collections/lippan-art/#peacock-mandala */
+  href: string;
   image: Img;
+};
+
+export type ResolvedSubcollection = {
+  id: string;
+  name: string;
+  tag: string;
+  description: string;
+  cover: Img;
+  coverFocus: string;
+  href: string;
+  artworks: ResolvedArtwork[];
 };
 
 export type ResolvedCollection = {
@@ -204,5 +238,8 @@ export type ResolvedCollection = {
   cover: Img;
   coverFocus: string;
   href: string;
+  /** Every piece in the collection, including those inside subcollections. */
   artworks: ResolvedArtwork[];
+  /** Empty when the collection is not split. */
+  subcollections: ResolvedSubcollection[];
 };

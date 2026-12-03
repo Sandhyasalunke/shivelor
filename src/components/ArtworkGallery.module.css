@@ -33,23 +33,6 @@
 }
 .media img { border-radius: 6px; box-shadow: 0 14px 30px -18px rgb(47 31 45 / 0.5); transition: scale 0.6s ease; }
 .media:hover img { scale: 1.03; }
-.zoom {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
-  color: var(--plum-700);
-  opacity: 0;
-  scale: 0.9;
-  transition: opacity 0.25s, scale 0.25s;
-}
-.media:hover .zoom, .media:focus-visible .zoom { opacity: 1; scale: 1; }
-@media (hover: none) { .zoom { opacity: 1; scale: 1; } }
 
 .body { display: flex; flex-direction: column; flex: 1; padding: 18px 10px 8px; }
 .title { font-size: 21px; font-weight: 600; }

@@ -85,9 +85,6 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
               aria-label={`View larger: ${a.title}`}
             >
               <Photo image={a.image} alt={a.title} fit="contain" />
-              <span className={styles.zoom} aria-hidden="true">
-                <Icon name="expand" size={16} />
-              </span>
             </button>
             <div className={styles.body}>
               <h3 className={styles.title}>{a.title}</h3>

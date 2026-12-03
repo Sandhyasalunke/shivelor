@@ -1,0 +1,147 @@
+/* ---------- Large cards (main collection page) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.cards > li { display: flex; }
+
+.card {
+  container-type: inline-size; /* lets the card adapt to its own width */
+  flex: 1;
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgb(231 224 233 / 0.8);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+/* The bouquet photos are portrait (3:4), so the whole bouquet shows */
+.media {
+  position: relative;
+  /* stays in its column, and fills the card's height when the text runs longer */
+  width: 100%;
+  align-self: stretch;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--panel);
+}
+.media img { transition: transform 0.7s ease; }
+.card:hover .media img { transform: scale(1.045); }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3vw, 40px);
+}
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mauve);
+}
+.title { margin-top: 12px; font-size: clamp(27px, 2.5vw, 36px); font-weight: 500; line-height: 1.15; }
+.desc { margin-top: 14px; font-size: 14px; line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+.link {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.link svg { transition: translate 0.25s; }
+.card:hover .link { color: var(--plum-700); }
+.card:hover .link svg { translate: 3px 0; }
+
+/* Tablets and phones: one card per row */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: 1fr; max-width: 640px; }
+}
+
+/* Narrow cards (phones): tighter text beside the photo */
+@container (max-width: 440px) {
+  .body { padding: 18px 16px 16px; }
+  .tag { font-size: 9.5px; letter-spacing: 0.2em; }
+  .title { margin-top: 8px; font-size: 23px; }
+  .desc { margin-top: 8px; font-size: 13px; line-height: 1.6; }
+  .link { margin-top: 14px; padding-top: 12px; font-size: 12.5px; }
+}
+@media (max-width: 640px) {
+  .card { border-radius: 14px; }
+}
+
+/* ---------- Small switch cards (on a subcollection page) ---------- */
+.switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.chip:hover { border-color: var(--plum-300); transform: translateY(-2px); }
+.chipActive,
+.chipActive:hover {
+  border-color: var(--plum-700);
+  box-shadow: 0 0 0 1px var(--plum-700), var(--shadow-sm);
+  transform: none;
+}
+.thumb {
+  flex: none;
+  position: relative;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--panel);
+}
+.chipText { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.chipName { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.chipActive .chipName { color: var(--plum-700); }
+.chipHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--mauve);
+}
+.chipHint svg { transition: translate 0.25s; }
+.chip:hover .chipHint svg { translate: 3px 0; }
+
+@media (max-width: 640px) {
+  .switch { gap: 10px; }
+  .chip { gap: 8px; padding: 6px 8px 6px 6px; border-radius: 13px; }
+  .thumb { width: 40px; height: 40px; border-radius: 9px; }
+  .chipName { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chipHint { font-size: 10.5px; }
+}
+@media (max-width: 380px) {
+  .chip { gap: 7px; }
+  .thumb { width: 34px; height: 34px; border-radius: 8px; }
+  .chipName { font-size: 13.5px; }
+}

@@ -8,8 +8,8 @@ import { Photo } from "../Photo";
 import { TrendingRail } from "./TrendingRail";
 import styles from "./Trending.module.css";
 
-/* Homepage "Trending Bouquets": pieces marked  trending: true  in the
-   bouquets collection. Each one opens on the Blooming Bouquets page. */
+/* Homepage "Trending Bouquets": pieces marked  trending: 1, 2…  (or true) in
+   the bouquets collection. Each one opens on its own page (Mini / Grand Blooms). */
 export function Trending() {
   const data = getTrending();
   if (!data) return null;
@@ -33,7 +33,7 @@ export function Trending() {
 
       <TrendingRail label={t.title}>
         {items.map((a, i) => {
-          const href = `${collection.href}#${a.slug}`;
+          const href = a.href;
           const enquiry = whatsappLink(message("artwork", { artwork: a.title, collection: collection.name }));
           return (
             <li key={a.slug} className={styles.item}>

@@ -395,13 +395,37 @@ public/images/collections/lippan-art/
 | `image`         | The photo's file name, **just the name**, not the folder            | Yes       |
 | `description`   | One or two sentences about it                                       | Optional  |
 | `details`       | Short facts: size, materials, price ("Price on request", "₹4,500"…) | Optional  |
-| `trending`      | `true` to show it in the homepage Trending section (see section 7)  | Optional  |
+| `trending`      | `1`, `2`, `3`… to show it in the homepage Trending section in that place (see section 7) | Optional  |
 
 Optional lines can be deleted.
 
 > You only write the file name (`peacock-mandala.jpg`). The website knows to
 > look in `public/images/collections/lippan-art/` because the artwork is in
 > the Lippan Art collection.
+
+### Adding a bouquet: Mini Blooms or Grand Blooms
+
+Blooming Bouquets is split into two smaller collections, each with its own page:
+
+| Collection       | For             | Page                                          |
+| ---------------- | --------------- | --------------------------------------------- |
+| **Mini Blooms**  | small bouquets  | `/collections/blooming-bouquets/mini-blooms/`  |
+| **Grand Blooms** | large bouquets  | `/collections/blooming-bouquets/grand-blooms/` |
+
+The Blooming Bouquets page itself shows one card for each, and visitors pick one.
+
+1. Save the photo in `public/images/collections/blooming-bouquets/`
+   (the same folder for both).
+2. In `content/catalogue.ts`, find `id: "mini-blooms",` or `id: "grand-blooms",`.
+3. Add your bouquet inside **that** collection's `artworks: [ ]`, exactly like
+   the example above. Put each bouquet in **one** list only.
+
+**To move a bouquet** from Mini to Grand (or back): cut its whole `{ … },`
+block and paste it into the other `artworks: [ ]` list.
+
+**To change a card** (name, small label, description or photo): edit the
+`name`, `tag`, `description` and `cover` lines at the top of Mini Blooms or
+Grand Blooms.
 
 ### Step 3: Check the commas and brackets
 
@@ -444,31 +468,35 @@ a customer one particular piece on WhatsApp.
 The homepage has a **Trending Bouquets** section, a sideways-scrolling row
 of bouquet cards between "Explore Our Creations" and "More than just art".
 
-- The bouquets come from your **Blooming Bouquets** collection.
-- Tapping a bouquet opens it on the **Blooming Bouquets page**, enlarged.
+- The bouquets come from your **Blooming Bouquets** collection, from both
+  Mini Blooms and Grand Blooms.
+- Tapping a bouquet opens it, enlarged, on its own page (Mini Blooms or
+  Grand Blooms).
 - Each card has a WhatsApp **Enquire** button.
-- The last card, **"View all bouquets"**, goes to the whole collection.
+- The last card, **"View all bouquets"**, goes to the Blooming Bouquets page.
 
 ### Make a bouquet "trending"
 
-In `content/catalogue.ts`, inside the `blooming-bouquets` collection, add
-`trending: true,` to the bouquet:
+In `content/catalogue.ts`, inside Mini Blooms or Grand Blooms, add
+`trending: 3,` to the bouquet. The number is its place in the row
+(1 = first, 2 = second…):
 
 ```ts
-      {
-        title: "Blush Peony Bouquet",
-        image: "blush-peony.jpg",
-        description: "Crepe-paper peonies with dried lavender.",
-        details: "Hand-tied · 14 inch",
-        trending: true,
-      },
+          {
+            title: "Blush Peony Bouquet",
+            image: "blush-peony.jpg",
+            description: "Crepe-paper peonies with dried lavender.",
+            details: "Hand-tied · 14 inch",
+            trending: 3,
+          },
 ```
 
-To take it off the Trending row, delete the `trending: true,` line. The
-bouquet stays in the collection.
+To take it off the Trending row, delete the `trending: …,` line. The
+bouquet stays in its collection.
 
-- Trending bouquets appear in the **same order** as in the file (numbered 01,
-  02, 03…).
+- Trending bouquets appear in **number order** (1, 2, 3…). Give each one a
+  different number. (`trending: true,` also works: those come after the
+  numbered ones.)
 - If **no** bouquet is marked trending, the section shows the first bouquets
   in the collection instead.
 - If the collection has **no** bouquets at all, the section hides itself.

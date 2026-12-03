@@ -155,17 +155,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-wrap: pretty;
 }
 .page-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 26px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.breadcrumb a:hover { color: var(--plum-700); }
-.breadcrumb [aria-current] { color: var(--ink); }
 @media (max-width: 640px) {
   .page-actions { flex-direction: column; align-items: stretch; }
 }

@@ -174,17 +174,15 @@ export const settings: SiteSettings = {
      6. COLLECTION PAGE TEXT (one page per collection)
      ------------------------------------------------------------------ */
   collectionPage: {
-    breadcrumbHome: "Home",
-    breadcrumbCollections: "Collections",
-    pieceSingular: "piece",
-    piecePlural: "pieces",
-    askWhatsapp: "Ask on WhatsApp",
+    askWhatsapp: "Ask on WhatsApp",  // shown only on collections that have no photos yet
     askEmail: "Email Us",
     enquireButton: "Enquire",
     photoComingSoon: "Photograph coming soon",
     emptyTitle: "New pieces are being photographed.",
     emptyText: "Photos for this collection are on their way. Message us to see what is available right now. We would love to show you.",
     otherCollectionsTitle: "Explore other collections",
+    // The two small cards at the top of the Mini Blooms / Grand Blooms pages
+    switchLabel: "Explore",       // under the name of the other card
   },
 
   /* ------------------------------------------------------------------

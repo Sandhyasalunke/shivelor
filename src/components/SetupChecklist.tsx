@@ -31,9 +31,15 @@ export function SetupChecklist() {
   ];
   for (const c of catalogue.filter((c) => !c.hidden)) {
     const id = slugify(c.id || c.name);
-    images.push(resolveImage(`images/collections/${id}/${c.cover ?? "cover.jpg"}`));
-    for (const a of c.artworks ?? []) {
-      images.push(resolveImage(/[\\/]/.test(a.image) ? a.image : `images/collections/${id}/${a.image}`));
+    const inFolder = (file: string) => (/[\\/]/.test(file) ? file : `images/collections/${id}/${file}`);
+    const subs = c.subcollections ?? [];
+    if (subs.length && c.artworks?.length) {
+      todo.push(`"${c.name}" is split into ${subs.map((s) => s.name).join(" / ")}: move its other artworks into one of them, or they won't show.`);
+    }
+    images.push(resolveImage(inFolder(c.cover ?? "cover.jpg")));
+    for (const s of subs) if (s.cover) images.push(resolveImage(inFolder(s.cover)));
+    for (const a of [...(c.artworks ?? []), ...subs.flatMap((s) => s.artworks ?? [])]) {
+      images.push(resolveImage(inFolder(a.image)));
     }
   }
   const unique = [...new Map(images.filter((i) => i.expected).map((i) => [i.expected, i])).values()];

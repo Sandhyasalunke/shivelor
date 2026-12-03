@@ -3,7 +3,7 @@ import { catalogue } from "@content/catalogue";
 import { settings } from "@content/site-settings";
 import { resolveImage } from "./images";
 import { slugify } from "./text";
-import type { ResolvedArtwork, ResolvedCollection } from "./types";
+import type { Artwork, Img, ResolvedArtwork, ResolvedCollection, ResolvedSubcollection } from "./types";
 
 /** "peacock.jpg" -> images/collections/<id>/peacock.jpg ; full paths are kept. */
 function inFolder(id: string, file: string | undefined): string {
@@ -12,36 +12,67 @@ function inFolder(id: string, file: string | undefined): string {
   return /[\\/]/.test(value) || /^https?:/i.test(value) ? value : `images/collections/${id}/${value}`;
 }
 
+/** The given cover photo if it exists, otherwise the first artwork photo. */
+function coverOf(cover: Img, artworks: ResolvedArtwork[]): Img {
+  if (cover.src) return cover;
+  const firstWithPhoto = artworks.find((a) => a.image.src);
+  return firstWithPhoto ? { ...firstWithPhoto.image } : cover;
+}
+
 export function getCollections(): ResolvedCollection[] {
   return catalogue
     .filter((c) => c && !c.hidden)
     .map((c) => {
       const id = slugify(c.id || c.name);
+      const href = `/collections/${id}/`;
       const used = new Set<string>();
-      const artworks: ResolvedArtwork[] = (c.artworks ?? [])
-        .filter((a) => a && (a.title || a.image))
-        .map((a) => {
-          // a unique, readable id for each artwork (used in links like #peacock-mandala)
-          const base = slugify(a.title || a.image) || "artwork";
-          let slug = base;
-          for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
-          used.add(slug);
+
+      // Shared by the collection and its subcollections, so every piece gets
+      // a different id even across Mini / Grand etc.
+      const resolveArtworks = (list: Artwork[] | undefined, pageHref: string): ResolvedArtwork[] =>
+        (list ?? [])
+          .filter((a) => a && (a.title || a.image))
+          .map((a) => {
+            // a unique, readable id for each artwork (used in links like #peacock-mandala)
+            const base = slugify(a.title || a.image) || "artwork";
+            let slug = base;
+            for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+            used.add(slug);
+            return {
+              slug,
+              title: a.title || "Untitled",
+              description: a.description ?? "",
+              details: a.details ?? "",
+              trending: Boolean(a.trending),
+              trendingOrder: typeof a.trending === "number" && a.trending > 0 ? a.trending : 0,
+              href: `${pageHref}#${slug}`,
+              // subcollection photos live in the main collection's folder
+              image: resolveImage(inFolder(id, a.image)),
+            };
+          });
+
+      const subcollections: ResolvedSubcollection[] = (c.subcollections ?? [])
+        .filter((s) => s && (s.id || s.name))
+        .map((s) => {
+          const subId = slugify(s.id || s.name);
+          const subHref = `${href}${subId}/`;
+          const artworks = resolveArtworks(s.artworks, subHref);
           return {
-            slug,
-            title: a.title || "Untitled",
-            description: a.description ?? "",
-            details: a.details ?? "",
-            trending: Boolean(a.trending),
-            image: resolveImage(inFolder(id, a.image)),
+            id: subId,
+            name: s.name || subId,
+            tag: s.tag ?? "",
+            description: s.description ?? "",
+            cover: coverOf(resolveImage(inFolder(id, s.cover)), artworks),
+            coverFocus: s.coverFocus ?? "",
+            href: subHref,
+            artworks,
           };
         });
 
-      // Cover photo: cover.jpg if it exists, otherwise the first artwork photo
-      let cover = resolveImage(inFolder(id, c.cover ?? "cover.jpg"));
-      if (!cover.src) {
-        const firstWithPhoto = artworks.find((a) => a.image.src);
-        if (firstWithPhoto) cover = { ...firstWithPhoto.image };
-      }
+      // A split collection shows its pieces only on the subcollection pages
+      const artworks = subcollections.length
+        ? subcollections.flatMap((s) => s.artworks)
+        : resolveArtworks(c.artworks, href);
 
       return {
         id,
@@ -49,10 +80,12 @@ export function getCollections(): ResolvedCollection[] {
         tag: c.tag ?? "",
         description: c.description ?? "",
         comingSoon: Boolean(c.comingSoon),
-        cover,
+        // Cover photo: cover.jpg if it exists, otherwise the first artwork photo
+        cover: coverOf(resolveImage(inFolder(id, c.cover ?? "cover.jpg")), artworks),
         coverFocus: c.coverFocus ?? "",
-        href: `/collections/${id}/`,
+        href,
         artworks,
+        subcollections,
       };
     });
 }
@@ -67,7 +100,10 @@ export function getTrending(): { collection: ResolvedCollection; items: Resolved
   if (!t.show) return null;
   const collection = getCollection(slugify(t.collectionId));
   if (!collection || collection.artworks.length === 0) return null;
-  const marked = collection.artworks.filter((a) => a.trending);
+  // Numbered pieces (trending: 1, 2, 3…) first, in that order; then the
+  // ones marked  trending: true  in the order they appear in the file.
+  const place = (a: ResolvedArtwork) => a.trendingOrder || Number.MAX_SAFE_INTEGER;
+  const marked = collection.artworks.filter((a) => a.trending).sort((a, b) => place(a) - place(b));
   const items = (marked.length ? marked : collection.artworks).slice(0, Math.max(1, t.maxItems));
   return { collection, items };
 }
