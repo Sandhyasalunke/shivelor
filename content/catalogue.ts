@@ -511,6 +511,110 @@ export const catalogue: Collection[] = [
         image: "k22.png",
         description: "A round lilac and white bunny with button eyes, on a pearl strap.",
       },
+      {
+        title: "Pink Butterfly Keychain",
+        image: "k30.jpg",
+        description: "A pink butterfly with black and white wing tips and a sparkly pink heart, on a gold key ring.",
+      },
+      {
+        title: "Football Jersey Keychain",
+        image: "k31.jpg",
+        description: "A sky blue and white striped football jersey with the number 10, under a little black and white football.",
+      },
+      {
+        title: "Superhero & Football Keychain",
+        image: "k32.jpg",
+        description: "A red superhero mask bead and a little football, knotted on a dark brown cord.",
+      },
+
+      // ── Keychain pairs to share ──
+      {
+        title: "Avocado Pair Keychains",
+        image: "k33.jpg",
+        description: "Two smiling avocado halves, one with the seed and one without. A sweet pair to share with your other half.",
+      },
+      {
+        title: "Moon & Sun Keychains",
+        image: "k34.jpg",
+        description: "A silver crescent moon with little craters and a golden swirled sun. A pair to share.",
+      },
+      {
+        title: "You & Me Puzzle Keychains",
+        image: "k35.jpg",
+        description: "Two puzzle pieces that fit together: a green \"You\" and a white flowery \"Me\". One for you, one for them.",
+      },
+      {
+        title: "Bat Keychains",
+        image: "k36.jpg",
+        description: "A pair of bat-shaped keychains, one in soft lilac and one in glossy black.",
+      },
+
+      // ── Bead & bag charms ──
+      {
+        title: "Cherry & Strawberry Bead Charms",
+        image: "k37.jpg",
+        description: "Two pastel bead charms with cherries, a strawberry and a little flower, finished with lace ribbon.",
+      },
+      {
+        title: "Fruit & Flower Charm Set",
+        image: "k38.jpg",
+        description: "Bag charms with hand-painted watermelon, kiwi, apple, strawberries, flowers and a ladybird, plus a little yellow duck keychain.",
+      },
+      {
+        title: "Tropical Fruit & Shell Charm",
+        image: "k39.jpg",
+        description: "Watermelon, orange, strawberry, mango, flowers, a pink starfish and a seashell, all on one silver clip.",
+      },
+      {
+        title: "Sweet Treats Charm",
+        image: "k40.jpg",
+        description: "A cherry cupcake, an ice cream cone, two sprinkle donuts, a macaron and a pink bow, on a silver clip.",
+      },
+      {
+        title: "Coffee Bear Bead Charm",
+        image: "k41.jpg",
+        description: "Chocolate brown beads: a heart, a donut, a little bear, a coffee cup and a flower, on a gold clip.",
+      },
+      {
+        title: "Blue Ghost & Evil Eye Charm",
+        image: "k42.jpg",
+        description: "Blue and white painted beads with an evil eye, a little ghost and a flowery heart, finished with lace.",
+      },
+      {
+        title: "Ocean Manta Ray Charm",
+        image: "k43.jpg",
+        description: "A starry blue manta ray, a seashell and a little life ring, with brown suede tassels on a gold clasp.",
+      },
+      {
+        title: "Book Lover Charm",
+        image: "k44.jpg",
+        description: "Pink beads with a heart, a little book and a \"Books\" tag, tied with pink ribbon and lace.",
+      },
+      {
+        title: "Personalized Sis Charm",
+        image: "k45.jpg",
+        description: "Pink beads with a \"Sis\" heart, a name tag and a tiny book, with white lace. A sweet gift for your sister.",
+      },
+      {
+        title: "Slay Letter Charm",
+        image: "k46.jpg",
+        description: "The word \"SLAY\" in red letters, with a white star and a pink heart, on a key ring.",
+      },
+      {
+        title: "Animal Print Heart Keychains",
+        image: "k47.jpg",
+        description: "Three glossy hearts in zebra, giraffe and cow print, with suede tassels and gold rings.",
+      },
+      {
+        title: "Wild Hearts Bag Charm",
+        image: "k48.jpg",
+        description: "Five glossy hearts in leopard, cheetah, zebra and tiger print, on red cord with a burgundy suede tassel.",
+      },
+      {
+        title: "Peppermint Candy Bag Charm",
+        image: "k49.jpg",
+        description: "Red and white peppermint swirl beads with a red heart and a burgundy suede tassel, on a silver clip.",
+      },
 
       // ── Photo frame keychain ──
       {
