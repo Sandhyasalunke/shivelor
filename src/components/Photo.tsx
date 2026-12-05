@@ -15,18 +15,21 @@ type PhotoProps = {
   fit?: "cover" | "contain";
   focus?: string;
   priority?: boolean;
+  /** Load straight away, not only when scrolled into view (e.g. the next photo in a swipe row). */
+  eager?: boolean;
   className?: string;
 };
 
-export function Photo({ image, alt, fit = "cover", focus, priority = false, className }: PhotoProps) {
+export function Photo({ image, alt, fit = "cover", focus, priority = false, eager = false, className }: PhotoProps) {
   if (!image.src) return <Placeholder path={image.expected} className={className} />;
   const style: CSSProperties | undefined = focus ? { objectPosition: focus } : undefined;
+  const loading = priority || eager ? "eager" : "lazy";
   if (fit === "contain") {
     // The whole photo, centred on its "mount". Nothing is cropped.
     return (
       <span className={["photo-mount", className].filter(Boolean).join(" ")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image.src} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
+        <img src={image.src} alt={alt} loading={loading} fetchPriority={priority ? "high" : undefined} decoding="async" />
       </span>
     );
   }
@@ -39,7 +42,7 @@ export function Photo({ image, alt, fit = "cover", focus, priority = false, clas
       alt={alt}
       className={["photo-cover", className].filter(Boolean).join(" ")}
       style={style}
-      loading={priority ? "eager" : "lazy"}
+      loading={loading}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
     />

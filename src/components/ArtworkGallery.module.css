@@ -32,7 +32,10 @@
   cursor: zoom-in;
 }
 .media img { border-radius: 6px; box-shadow: 0 14px 30px -18px rgb(47 31 45 / 0.5); transition: scale 0.6s ease; }
-.media:hover img { scale: 1.03; }
+/* only with a mouse: on phones a tap would leave the photo stuck zoomed in */
+@media (hover: hover) {
+  .media:hover img { scale: 1.03; }
+}
 
 .body { display: flex; flex-direction: column; flex: 1; padding: 18px 10px 8px; }
 .title { font-size: 21px; font-weight: 600; }
@@ -86,7 +89,7 @@
 .lbInner {
   display: flex;
   width: min(1180px, 100%);
-  max-height: calc(100dvh - 56px);
+  height: calc(100dvh - 56px);
   overflow: hidden;
   border-radius: 20px;
   background: #fff;
@@ -94,20 +97,38 @@
 .lbMedia {
   flex: 1;
   min-width: 0;
-  display: grid;
-  place-items: center;
-  padding: 22px;
   background: #f2edf3;
 }
-.lbMedia img {
+/* The photos sit side by side; swiping slides one photo at a time */
+.lbStrip {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lbStrip::-webkit-scrollbar { display: none; }
+.lbSlide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 22px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.lbSlide img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(100dvh - 100px);
+  max-height: 100%;
   object-fit: contain;
   border-radius: 6px;
 }
-.lbMedia > :global(.ph) { width: min(100%, 420px); height: auto; aspect-ratio: 4 / 5; border-radius: 10px; }
+.lbSlide > :global(.ph) { width: min(100%, 420px); height: auto; max-height: 100%; aspect-ratio: 4 / 5; border-radius: 10px; }
 .lbInfo { flex: none; display: flex; flex-direction: column; width: 340px; padding: 40px 30px; overflow-y: auto; }
 .lbCount { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .lbTitle { margin-top: 14px; font-size: 30px; }
@@ -139,9 +160,10 @@
   /* full screen on phones */
   .lightbox { padding: 0; }
   .lightbox[open] { place-items: stretch; }
-  .lbInner { flex-direction: column; max-height: none; height: 100dvh; border-radius: 0; overflow-y: auto; }
-  .lbMedia { flex: none; padding: 64px 14px 14px; }
-  .lbMedia img { max-height: 62dvh; }
+  .lbInner { flex-direction: column; height: 100dvh; border-radius: 0; overflow-y: auto; }
+  /* fixed height, so the words below never jump as the photos change */
+  .lbMedia { flex: none; height: calc(62dvh + 78px); }
+  .lbSlide { padding: 64px 14px 14px; }
   .lbInfo { width: auto; padding: 22px 20px 32px; overflow: visible; }
   .lbTitle { font-size: 26px; }
   .lbBtn { width: 42px; height: 42px; background: rgb(30 18 28 / 0.55); }

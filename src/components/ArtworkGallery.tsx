@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ContactLink } from "@/lib/contact";
 import type { ResolvedArtwork } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -18,21 +18,36 @@ type Props = {
 const linkProps = (l: ContactLink) =>
   l.external ? { href: l.href, target: "_blank", rel: "noopener noreferrer" } : { href: l.href };
 
+/* How many photos either side of the one on screen are loaded ahead of a swipe */
+const PRELOAD = 2;
+
 /* Artwork grid + a larger viewer. Every photo is shown whole (never cropped).
-   A link such as /collections/lippan-art/#peacock-mandala opens that piece. */
+   A link such as /collections/lippan-art/#peacock-mandala opens that piece.
+   In the viewer the photos sit side by side in a strip that the browser
+   scrolls itself, so on phones each photo follows the finger and glides
+   into place, just like a phone's own photo gallery. */
 export function ArtworkGallery({ collectionName, items, labels }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const touchX = useRef<number | null>(null);
+  // While an arrow press is gliding to a photo, the strip's own position is
+  // ignored, so the title does not flicker back to the previous piece
+  const gliding = useRef(false);
+  const settleTimer = useRef<number | undefined>(undefined);
   const [index, setIndex] = useState<number | null>(null);
 
   const show = useCallback(
-    (i: number) => {
+    (i: number, glide = false) => {
       const next = (i + items.length) % items.length;
       setIndex(next);
       history.replaceState(null, "", `#${items[next].slug}`);
       const dialog = dialogRef.current;
       if (dialog && !dialog.open) dialog.showModal();
+      const strip = stripRef.current;
+      if (!strip) return;
+      const smooth = glide && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gliding.current = smooth;
+      strip.scrollTo({ left: next * strip.getBoundingClientRect().width, behavior: smooth ? "smooth" : "instant" });
     },
     [items],
   );
@@ -53,19 +68,41 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [items, show]);
 
+  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
+
+  // Swiping (or an arrow glide) scrolls the strip: keep the title, details
+  // and buttons in step with the photo that is on screen.
+  const onStripScroll = () => {
+    const strip = stripRef.current;
+    if (!strip || !dialogRef.current?.open) return;
+    const width = strip.getBoundingClientRect().width;
+    if (!width) return;
+    const atPhoto = () => Math.min(items.length - 1, Math.max(0, Math.round(strip.scrollLeft / width)));
+    if (!gliding.current) setIndex(atPhoto());
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(() => {
+      if (!dialogRef.current?.open) return;
+      gliding.current = false;
+      const i = atPhoto();
+      setIndex(i);
+      history.replaceState(null, "", `#${items[i].slug}`);
+    }, 150);
+  };
+
   const onClose = () => {
+    window.clearTimeout(settleTimer.current);
+    gliding.current = false;
     setIndex(null);
     history.replaceState(null, "", window.location.pathname + window.location.search);
     triggerRef.current?.focus({ preventScroll: true });
   };
 
-  const step = (delta: number) => index !== null && show(index + delta);
-
-  const onTouchEnd = (e: TouchEvent) => {
-    if (touchX.current === null || items.length < 2) return;
-    const dx = e.changedTouches[0].clientX - touchX.current;
-    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-    touchX.current = null;
+  // Arrows go round in a loop. Next-door photos glide across; jumping from
+  // the last photo back to the first happens in one step.
+  const step = (delta: number) => {
+    if (index === null) return;
+    const next = (index + delta + items.length) % items.length;
+    show(next, Math.abs(next - index) === 1);
   };
 
   const current = index !== null ? items[index] : null;
@@ -115,17 +152,26 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
         onClose={onClose}
         onClick={(e) => e.target === e.currentTarget && dialogRef.current?.close()}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") step(-1);
-          if (e.key === "ArrowRight") step(1);
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          step(e.key === "ArrowLeft" ? -1 : 1);
         }}
-        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-        onTouchEnd={onTouchEnd}
       >
-        {current && (
-          <div className={styles.lbInner}>
-            <div className={styles.lbMedia}>
-              <Photo key={current.slug} image={current.image} alt={current.title} priority />
+        <div className={styles.lbInner}>
+          <div className={styles.lbMedia}>
+            <div ref={stripRef} className={styles.lbStrip} onScroll={onStripScroll}>
+              {items.map((a, i) => {
+                // Only the photo on screen and its neighbours are loaded
+                const near = index !== null && Math.abs(i - index) <= PRELOAD;
+                return (
+                  <div key={a.slug} className={styles.lbSlide} aria-hidden={i !== index}>
+                    {near && <Photo image={a.image} alt={a.title} priority={i === index} eager />}
+                  </div>
+                );
+              })}
             </div>
+          </div>
+          {current && (
             <div className={styles.lbInfo}>
               <p className={styles.lbCount}>
                 {collectionName} · {index! + 1} / {items.length}
@@ -142,8 +188,8 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
                 </a>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
         <button type="button" className={`${styles.lbBtn} ${styles.lbClose}`} onClick={() => dialogRef.current?.close()} aria-label="Close" autoFocus>
           <Icon name="close" />
         </button>

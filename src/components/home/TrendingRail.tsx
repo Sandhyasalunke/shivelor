@@ -10,6 +10,19 @@ export function TrendingRail({ label, children }: { label: string; children: Rea
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
+  // Start loading the photos of the next cards before they slide in.
+  // Otherwise some phones (iPhones especially) only fetch a photo once its
+  // card is already on screen, so cards show up empty for a moment mid-swipe.
+  const preload = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const box = el.getBoundingClientRect();
+    const reach = box.right + box.width; // about the next two cards on a phone
+    for (const img of el.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+      if (img.getBoundingClientRect().left < reach) img.loading = "eager";
+    }
+  }, []);
+
   const update = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -20,14 +33,24 @@ export function TrendingRail({ label, children }: { label: string; children: Rea
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+    const onScroll = () => {
+      update();
+      preload();
     };
-  }, [update]);
+    update();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    // also when the row comes near the screen while scrolling down the page
+    const watch = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && preload(), {
+      rootMargin: "400px 0px",
+    });
+    watch.observe(el);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
+      watch.disconnect();
+    };
+  }, [update, preload]);
 
   const scroll = (direction: 1 | -1) => {
     const el = trackRef.current;

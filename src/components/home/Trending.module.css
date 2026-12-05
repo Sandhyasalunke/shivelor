@@ -43,7 +43,11 @@
   box-shadow: var(--shadow-sm);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+/* only with a mouse: on phones a tap would leave the card stuck lifted */
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .card:hover .media img { scale: 1.03; }
+}
 
 /* The bouquet is shown whole on a soft mount: never cropped */
 .media {
@@ -57,7 +61,6 @@
 }
 .media > :global(.ph) { padding-top: 44px; }
 .media img { border-radius: 6px; box-shadow: 0 12px 28px -16px rgb(47 31 45 / 0.45); transition: scale 0.6s ease; }
-.card:hover .media img { scale: 1.03; }
 .badge { position: absolute; top: 12px; left: 12px; gap: 5px; }
 .rank {
   position: absolute;
@@ -162,7 +165,8 @@
    (swiping still works too) */
 @media (max-width: 640px) {
   .track { gap: var(--gutter); padding-bottom: 18px; }
-  .item { flex-basis: 100%; }
+  /* one swipe = exactly one card, even with a quick flick */
+  .item { flex-basis: 100%; scroll-snap-stop: always; }
   .controls { justify-content: center; gap: 16px; }
   .arrow { width: 40px; height: 40px; }
   .arrow svg { width: 18px; height: 18px; }
