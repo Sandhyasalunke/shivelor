@@ -931,16 +931,6 @@ export const catalogue: Collection[] = [
         image: "shivelor_59_black_bat_hairpin.jpeg",
         description: "A glossy black bat with a matching black pin.",
       },
-      {
-        title: "Ivory Skull Hair Pin",
-        image: "shivelor_32_ivory_skull_hairpin.jpeg",
-        description: "A detailed ivory skull with a bone-shaped pin, for a bold and quirky look.",
-      },
-      {
-        title: "Black Skull Hair Pin",
-        image: "shivelor_38_black_skull_hairpin.jpeg",
-        description: "A glossy black skull with two bone-shaped pins. Bold and gothic.",
-      },
     ],
   },
 
