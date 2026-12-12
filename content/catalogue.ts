@@ -51,28 +51,148 @@ export const catalogue: Collection[] = [
     name: "Lippan Art",
     tag: "Mural Art",
     description: "Traditional clay relief & convex mirror work radiating sacred geometry and artisanal warmth.",
-    cover: "cover.jpg",
+    cover: "shivelor_14_red_lotus_mandala.jpeg", // the photo on the "Lippan Art" card
+    coverFocus: "center 42%", // keeps the whole round mandala in view on the card
     artworks: [
-      // ▼ EXAMPLES: replace these with your real Lippan artworks ▼
+      // Add size or price to any piece with   details: "...",
+
+      // ── Mandalas & mirror work ──
       {
-        title: "Example Lippan Piece 1",
-        image: "example-1.jpg",
-        description: "Replace this with a short description of the artwork.",
-        details: "Size · Materials",
+        title: "Red Lotus Mandala",
+        image: "shivelor_14_red_lotus_mandala.jpeg",
+        description: "A ring of pink lotuses with mirror centres around a lattice of white petals, on rich red.",
       },
       {
-        title: "Example Lippan Piece 2",
-        image: "example-2.jpg",
-        description: "Replace this with a short description of the artwork.",
-        details: "Size · Materials",
+        title: "White & Pink Lotus Mandala",
+        image: "shivelor_06_white_pink_mandala.jpeg",
+        description: "Layers of white lace-like patterns and mirrors, ringed by pink lotus buds.",
       },
       {
-        title: "Example Lippan Piece 3",
-        image: "example-3.jpg",
-        description: "Replace this with a short description of the artwork.",
-        details: "Size · Materials",
+        title: "White Mirror Arch",
+        image: "shivelor_26_white_arched_lippan.jpeg",
+        description: "An all-white arch covered in fine raised patterns and tiny round mirrors. Calm and elegant.",
       },
-      // ▲ EXAMPLES END ▲
+      {
+        title: "Lotus Garland Mandala",
+        image: "shivelor_07_lotus_ring_mandala.jpeg",
+        description: "A garland of pink lotuses circling gold swirls and fine mirror work on white.",
+      },
+      {
+        title: "Half Mandala, Half Lotus",
+        image: "shivelor_05_split_lippan_lotus.jpeg",
+        description: "One round panel, two moods: a red and turquoise mirror mandala meets red lotuses on soft peach.",
+      },
+      {
+        title: "Terracotta Mirror Mandala",
+        image: "shivelor_10_terracotta_peacock_frame.jpeg",
+        description: "A terracotta panel with a mirror mandala at its heart, little peacocks around it and mirror borders.",
+      },
+      {
+        title: "Maroon Mandala Diptych",
+        image: "shivelor_17_maroon_diptych_mandala.jpeg",
+        description: "A gold and mirror mandala shared across two deep maroon panels, with tiny mirror suns in the corners.",
+      },
+
+      // ── Peacocks, elephants & cows ──
+      {
+        title: "Royal Peacock Round",
+        image: "shivelor_08_peacock_round_lippan.jpeg",
+        description: "A peacock with a sweeping gold and green tail under a scalloped arch, ringed with mirrors and a navy border.",
+      },
+      {
+        title: "Peacock Arch Panel",
+        image: "shivelor_09_tall_peacock_arch.jpeg",
+        description: "A tall arched panel with a blue peacock, a pink lotus and a long tail of green feathers.",
+      },
+      {
+        title: "Golden Peacock Panel",
+        image: "shivelor_24_yellow_blue_peacock_panel.jpeg",
+        description: "A peacock in a sunny yellow circle, its tail curling into red, teal and green feathers, on royal blue.",
+      },
+      {
+        title: "Palace Peacocks",
+        image: "shivelor_13_courtyard_peacocks.jpeg",
+        description: "Two peacocks meet by a lotus pond under three palace domes, framed with a mirror border.",
+      },
+      {
+        title: "Sunshine Peacock Triptych",
+        image: "shivelor_16_yellow_peacock_triptych.jpeg",
+        description: "A set of three: twin peacocks among pink lotuses, with bright half mandalas above and below.",
+      },
+      {
+        title: "Royal Elephant Round",
+        image: "shivelor_21_elephant_mandala_round.jpeg",
+        description: "A white elephant in a bright mirror-work saddle cloth on deep maroon, ringed with mirrors.",
+      },
+      {
+        title: "Elephant & Lotus Triptych",
+        image: "shivelor_12_elephant_lotus_triptych.jpeg",
+        description: "A set of three: two navy elephants under pink arches, either side of a panel of pink lotuses.",
+      },
+      {
+        title: "Lotus Cow Round",
+        image: "shivelor_22_cow_lotus_round.jpeg",
+        description: "A decorated cow among pink lotuses on soft peach, inside a blue and mirror border.",
+      },
+
+      // ── Divine & Buddha ──
+      {
+        title: "Shrinathji Wall Panel",
+        image: "shivelor_11_shrinathji_relief.jpeg",
+        description: "Shrinathji with his arm raised, a pink lotus garland and two cows, inside a lotus vine border.",
+      },
+      {
+        title: "Durga Maa & Sacred Symbols",
+        image: "shivelor_23_durga_symbols_mandala.jpeg",
+        description: "Durga Maa at the centre, circled by sacred symbols: lotus, Om, swastik, fish, shankh, diya, folded hands, trishul and kalash.",
+      },
+      {
+        title: "Chakra, Namam & Shankh Plaques",
+        image: "shivelor_01_trinity_plaques.jpeg",
+        description: "Three arched maroon plaques with the sacred chakra, namam and shankh in raised gold.",
+      },
+      {
+        title: "Plum & Gold Buddha",
+        image: "shivelor_02_plum_buddha_mandala.jpeg",
+        description: "A calm Buddha face and white lotus drawn in raised gold on plum, with a gold crackle edge.",
+      },
+      {
+        title: "Buddha in the Lotus Pond",
+        image: "shivelor_19_terracotta_buddha_lotus.jpeg",
+        description: "A peaceful Buddha among pink lotuses, inside a carved gold border on terracotta.",
+      },
+      {
+        title: "Bronze Buddha Triptych",
+        image: "shivelor_18_bronze_buddha_triptych.jpeg",
+        description: "A set of three: a serene Buddha face between two panels of bronze spirals.",
+      },
+
+      // ── Florals, trees & sets ──
+      {
+        title: "Blue Lotus Arch",
+        image: "shivelor_04_blue_lotus_arch.jpeg",
+        description: "White lotus vines with mirror leaves rise inside a blue arch, in a textured white frame.",
+      },
+      {
+        title: "Teal Lotus Square",
+        image: "shivelor_27_teal_lotus_square.jpeg",
+        description: "A gold lotus inside a ring of pink petals, on soft teal with gold swirls in the corners.",
+      },
+      {
+        title: "Golden Tree of Life",
+        image: "shivelor_15_yellow_tree_arch.jpeg",
+        description: "A tree full of tiny mirror leaves on mustard yellow, in a dark wooden arch frame.",
+      },
+      {
+        title: "Nothing Is Random Lotus Plaque",
+        image: "shivelor_03_green_lotus_script.jpeg",
+        description: "Pink lotuses beside a Sanskrit line in gold: there is a cosmic reason for everything; nothing is random.",
+      },
+      {
+        title: "Pink Bells Triptych",
+        image: "shivelor_20_pink_bell_triptych.jpeg",
+        description: "A set of three white panels with pink mandalas and hanging gold bells, framed in red.",
+      },
     ],
   },
 
@@ -382,6 +502,11 @@ export const catalogue: Collection[] = [
             image: "b49.png",
             description: "Plum lilies and white lilies with plum markings, in blush wrapping with soft ruffled edges.",
           },
+          {
+            title: "Pink Hearts & Blossoms Bouquet",
+            image: "shivelor_47_pink_heart_chenille_bouquet.jpeg",
+            description: "Soft, fuzzy red hearts and pink blossoms, wrapped in sheer pink ribbon.",
+          },
         ],
       },
     ],
@@ -643,6 +768,178 @@ export const catalogue: Collection[] = [
         title: "Daisy Pocket Mirror",
         image: "k9.png",
         description: "A round mirror framed by white daisy petals and green leaves, on a ball chain.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: "wearables",
+    name: "Wearables",
+    tag: "Handmade Accessories",
+    description: "Handmade hair accessories and pretty pieces to wear, crafted by hand to add a little charm to every day.",
+    // Photos go in  public/images/collections/wearables/
+    cover: "shivelor_34_monarch_butterfly_hairpin.jpeg", // the photo on the "Wearables" card
+    artworks: [
+      // Add size or price to any piece with   details: "...",
+
+      // ── Fuzzy flower clips ──
+      {
+        title: "Sunflower Claw Clip",
+        image: "shivelor_54_yellow_sunflower_claw_clip.jpeg",
+        description: "A bright, fuzzy sunflower with a deep brown centre, on a claw clip.",
+      },
+      {
+        title: "Pink Gerbera Hair Clip",
+        image: "shivelor_53_pink_gerbera_chenille_clip.jpeg",
+        description: "A big, soft pink gerbera with a lilac and yellow centre and a tiny pearl.",
+      },
+      {
+        title: "Lavender Flower Claw Clip",
+        image: "shivelor_52_lavender_flower_claw_clip.jpeg",
+        description: "Three fuzzy lavender flowers with pearl centres and green leaves, on a claw clip.",
+      },
+      {
+        title: "Pink Blossom Hair Clip",
+        image: "shivelor_55_pink_blossom_chenille_clip.jpeg",
+        description: "Soft pink blossoms with pearl-tipped stamens, tucked between green leaves.",
+      },
+
+      // ── Clips with pearl drops ──
+      {
+        title: "Pink Lotus Pearl Clip",
+        image: "shivelor_49_pink_lotus_pearl_clip.jpeg",
+        description: "A soft pink lotus clip with pearl strings ending in two little lotus buds.",
+      },
+      {
+        title: "Blue Flower Pearl Clip",
+        image: "shivelor_50_blue_flower_pearl_clip.jpeg",
+        description: "A fuzzy blue flower clip with pearl strings and two small blue blossoms dangling below.",
+      },
+      {
+        title: "Pink Butterfly Pearl Clip",
+        image: "shivelor_42_pink_butterfly_pearl_clip.jpeg",
+        description: "A fuzzy pink butterfly clip with pearl strings and two pink blossoms dangling below.",
+      },
+      {
+        title: "Sunflower Chain Clip",
+        image: "shivelor_43_sunflower_chain_clip.jpeg",
+        description: "A sunny sunflower clip with two tiny sunflowers hanging on fine gold chains.",
+      },
+      {
+        title: "Blue Daisy Tassel Clip",
+        image: "shivelor_41_blue_daisy_tassel_clip.jpeg",
+        description: "A sky-blue daisy with a sunny centre, and pearl strings ending in little yellow tassels.",
+      },
+      {
+        title: "Red Rose Cowrie Hair Clips",
+        image: "shivelor_48_red_rose_cowrie_hairpin.jpeg",
+        description: "Two crochet red roses joined by a pearl string and a strand of cowrie shells and tiny gold bells.",
+      },
+
+      // ── Headbands & flower crowns ──
+      {
+        title: "Pink Bunny Ears Headband",
+        image: "shivelor_56_pink_bunny_ear_headband.jpeg",
+        description: "Tall pink bunny ears with a row of pearl-centred pink flowers.",
+      },
+      {
+        title: "Pink Pearl Flower Headband",
+        image: "shivelor_46_pink_pearl_flower_headband.jpeg",
+        description: "A white headband with a cluster of pink blossoms, each with a pearl centre, and green leaves.",
+      },
+      {
+        title: "Pink & Sunflower Headbands",
+        image: "shivelor_57_flower_headbands_duo.jpeg",
+        description: "Pearl-centred pink blossoms and little sunflowers on soft flower headbands.",
+      },
+      {
+        title: "Pink Blossom Flower Crown",
+        image: "shivelor_39_chenille_flower_crown.jpeg",
+        description: "Soft, fuzzy pink and white blossoms on a green vine, tied with a sheer white ribbon and pearls.",
+      },
+
+      // ── Gift sets ──
+      {
+        title: "Purple Blossom Gift Set",
+        image: "shivelor_44_purple_chenille_gift_set.jpeg",
+        description: "A matching lilac set: a big daisy clip, a flower headband, two small flower clips and a tulip keychain.",
+      },
+      {
+        title: "Matching Headband & Clip Sets",
+        image: "shivelor_45_chenille_custom_sets_flatlay.jpeg",
+        description: "Headbands with matching clips in lots of colours: sunflowers, bows, bunny ears, butterflies and more.",
+      },
+
+      // ── Hair pins ──
+      {
+        title: "Sakura Hair Pin",
+        image: "shivelor_30_sakura_hairpin.jpeg",
+        description: "A pink cherry blossom slide with a matching pin, finished with a tiny pearl and charm.",
+      },
+      {
+        title: "Sage Green Flower Hair Pin",
+        image: "shivelor_58_sage_green_flower_hairpin.jpeg",
+        description: "A sage green flower slide with a matching pin and a little silver chain.",
+      },
+      {
+        title: "Golden Sun Hair Pin",
+        image: "shivelor_29_gold_sun_hairpin.jpeg",
+        description: "A golden sun with wavy rays, held in place by a slim pin with a leaf tip.",
+      },
+      {
+        title: "Blue Ring & Sunflower Hair Pins",
+        image: "shivelor_51_blue_sunflower_hairpins_duo.jpeg",
+        description: "Two fuzzy hair pins: a blue and white ring with tiny white flowers on a pearl string, and a sunny sunflower.",
+      },
+      {
+        title: "Magenta Tile Hair Pin",
+        image: "shivelor_37_magenta_round_hairpin.jpeg",
+        description: "A round magenta slide with gold tile patterns, on a carved brown pin.",
+      },
+      {
+        title: "Leopard & Gingham Hair Pins",
+        image: "shivelor_35_clay_hairpins_pair.jpeg",
+        description: "A playful pair: a leopard-print dome and a checked flower ring dotted with tiny orange blooms.",
+      },
+
+      // ── Butterflies, moths & feathers ──
+      {
+        title: "Monarch Butterfly Hair Pin",
+        image: "shivelor_34_monarch_butterfly_hairpin.jpeg",
+        description: "An orange and black monarch butterfly on a warm brown pin.",
+      },
+      {
+        title: "Luna Moth Hair Pin",
+        image: "shivelor_33_luna_moth_hairpin.jpeg",
+        description: "A soft green luna moth with long trailing wings, on a dark pin.",
+      },
+      {
+        title: "Blue Butterfly Claw Clip",
+        image: "shivelor_40_blue_chenille_butterfly_clip.jpeg",
+        description: "A fuzzy blue and black butterfly on a claw clip.",
+      },
+      {
+        title: "Peacock Feather Hair Pin",
+        image: "shivelor_31_peacock_feather_hairpin.jpeg",
+        description: "A green peacock feather with a deep blue eye, and a string of blue and green beads at the end of the pin.",
+      },
+
+      // ── Bold & gothic ──
+      {
+        title: "Black Bat Hair Pin",
+        image: "shivelor_59_black_bat_hairpin.jpeg",
+        description: "A glossy black bat with a matching black pin.",
+      },
+      {
+        title: "Ivory Skull Hair Pin",
+        image: "shivelor_32_ivory_skull_hairpin.jpeg",
+        description: "A detailed ivory skull with a bone-shaped pin, for a bold and quirky look.",
+      },
+      {
+        title: "Black Skull Hair Pin",
+        image: "shivelor_38_black_skull_hairpin.jpeg",
+        description: "A glossy black skull with two bone-shaped pins. Bold and gothic.",
       },
     ],
   },

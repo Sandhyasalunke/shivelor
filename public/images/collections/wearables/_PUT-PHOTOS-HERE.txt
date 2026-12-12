@@ -1,0 +1,9 @@
+Put your "Wearables" photos in this folder (public/images/collections/wearables/).
+
+  cover.jpg     the photo shown on the "Wearables" card on the homepage
+                (optional: without it, the card shows the first piece's photo)
+  any-name.jpg  one photo per piece, e.g. pearl-hair-clip.jpg
+                (lowercase, no spaces — use hyphens instead)
+
+Then add each piece to content/catalogue.ts inside the "wearables" collection.
+Full step-by-step help: WEBSITE_UPDATE_GUIDE.md (section 6)

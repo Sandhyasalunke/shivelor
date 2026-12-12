@@ -49,6 +49,7 @@ shivelor/
 │           ├── lippan-art/       ← Lippan Art photos
 │           ├── blooming-bouquets/
 │           ├── little-keepsakes/
+│           ├── wearables/        ← Wearables (hair accessories) photos
 │           ├── gifts-for-him/
 │           ├── gifts-for-her/
 │           ├── art-and-paintings/
@@ -445,9 +446,9 @@ the list.
 
 ### Replace the examples
 
-Lippan Art and Blooming Bouquets contain placeholders between
-`▼ EXAMPLES` and `▲ EXAMPLES END`, called "Example Lippan Piece…" and
-"Example Bouquet…". Change them into your real pieces or delete them
+The example pieces the website started with ("Example Lippan Piece…" and
+"Example Bouquet…") have all been replaced with real artworks. If you copy
+one in from an old file, change it into a real piece or delete it
 (section 9).
 
 ### Sharing one artwork
@@ -616,7 +617,8 @@ The new collection appears automatically:
 - as its own page: `/collections/resin-art/`.
 
 > **Layout tip:** the homepage shows 4 cards per row on computers and 2 on
-> phones. With 8 collections every row is full; 8, 10 or 12 look tidiest.
+> phones. If the last row is not full, its cards are placed in the middle,
+> so any number of collections looks neat.
 
 ### More collection options
 
