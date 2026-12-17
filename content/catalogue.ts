@@ -973,8 +973,178 @@ export const catalogue: Collection[] = [
     name: "Creative Projects",
     tag: "Custom Craft",
     description: "Intricate architectural dioramas, 3D science models, and bespoke conceptual exhibits made with precision and care.",
-    cover: "cover.jpg",
+    // Photos go in  public/images/collections/creative-projects/
+    cover: "shivelor_63_animal_glasses_trays_set.jpeg", // the photo on the "Creative Projects" card
     artworks: [
+      // Add size or price to any piece with   details: "...",
+
+      // ── Glasses trays and holders ──
+      {
+        title: "Animal Glasses Trays",
+        image: "shivelor_63_animal_glasses_trays_set.jpeg",
+        description: "Glossy animal-face trays to rest your glasses on: fox, koala, bears, cats, frog and bunny.",
+      },
+      {
+        title: "Tiger & Bear Glasses Trays",
+        image: "shivelor_70_cat_bear_glasses_trays.jpeg",
+        description: "A striped orange tiger and a brown bear, each a little tray that keeps your glasses safe.",
+      },
+      {
+        title: "Bear Pen & Glasses Holder",
+        image: "shivelor_71_ceramic_bear_pen_holder.jpeg",
+        description: "A soft blue bear pot that holds your pens and wears your glasses on its nose.",
+      },
+
+      // ── Jewellery stands ──
+      {
+        title: "Ballerina Jewellery Stand",
+        image: "shivelor_68_ballerina_jewelry_stand.jpeg",
+        description: "A black ballerina in mid-pose, with arms and leg stretched out to hold chains and bangles.",
+      },
+      {
+        title: "Sage Tree Jewellery Stand",
+        image: "shivelor_69_sage_tree_jewelry_stand.jpeg",
+        description: "A sage green tree with branches for necklaces and a round tray below for rings.",
+      },
+
+      // ── Fun for desk and home ──
+      {
+        title: "Black Cat Earbud Holder",
+        image: "shivelor_67_black_cat_earbud_holder.jpeg",
+        description: "A cheeky black cat with yellow eyes, holding one earbud up in each paw.",
+      },
+      {
+        title: "Little People Succulent Planters",
+        image: "shivelor_65_people_succulent_planters.jpeg",
+        description: "White planters shaped like little people who sit, lounge and dangle their legs off the shelf.",
+      },
+      {
+        title: "Duck Snack Bowl",
+        image: "shivelor_72_duck_snack_bowl.jpeg",
+        description: "A relaxed white duck bowl for snacks, with a little yellow dip cup on its tail.",
+      },
+      {
+        title: "Pastel Blob Wall Shelves",
+        image: "shivelor_73_pastel_blob_wall_shelves.jpeg",
+        description: "Playful blob-shaped wall shelves in soft pastels, perfect for showing off tiny treasures.",
+      },
+
+      // ── Mirrors and jute craft ──
+      {
+        title: "Pink Hearts Clay Mirror",
+        image: "shivelor_74_pink_hearts_clay_mirror.jpeg",
+        description: "A mirror framed all the way round with handmade clay hearts in shades of pink.",
+      },
+      {
+        title: "Jute Spiral Mirror",
+        image: "shivelor_75_gold_jute_spiral_mirror.jpeg",
+        description: "A wall mirror bordered with coiled jute spirals, big and small, with a soft golden shine.",
+      },
+      {
+        title: "Jute Rope Round Tray",
+        image: "shivelor_76_jute_rope_round_tray.jpeg",
+        description: "A round tray wound from jute rope, with a border of open rope rings.",
+      },
+
+      // ── Clay games ──
+      {
+        title: "Soot & Flame Tic-Tac-Toe",
+        image: "shivelor_77_ghibli_clay_tic_tac_toe.jpeg",
+        description: "A grey clay tic-tac-toe board with fuzzy black soot pieces and little flames, plus a lidded bowl to store them.",
+      },
+      {
+        title: "Forest Friend Tic-Tac-Toe",
+        image: "shivelor_78_cat_clay_tic_tac_toe.jpeg",
+        description: "A grey forest friend tray with a tic-tac-toe grid on its tummy, played with soot pieces and green leaves.",
+      },
+
+      // ── Home decor ──
+      {
+        title: "Little Hearts Candle Holder",
+        image: "shivelor_79_white_hearts_candle_holder.jpeg",
+        description: "A cream candle holder with a loop handle, dotted with tiny red hearts.",
+      },
+      {
+        title: "Wavy Wall Vase",
+        image: "shivelor_80_cream_wavy_wall_vase.jpeg",
+        description: "A cream wall pocket with soft wavy edges, made to hold a few stems.",
+      },
+      {
+        title: "Black & Gold Figurine Trio",
+        image: "shivelor_81_black_gold_trio_figurines.jpeg",
+        description: "Three tall, slender figures in matte black, hand-detailed with gold patterns.",
+      },
+      {
+        title: "Painted Geometric Bottles",
+        image: "shivelor_82_terracotta_geometric_bottles.jpeg",
+        description: "Glass bottles hand-painted with bold lines and curves in terracotta, cream and blush.",
+      },
+      {
+        title: "Pebble Black Vase",
+        image: "shivelor_83_pebble_black_vase_magenta.jpeg",
+        description: "A matte black vase with pebbles climbing up from its base.",
+      },
+
+      // ── Planters and garden friends ──
+      {
+        title: "Frog Stone Water Bowl",
+        image: "shivelor_87_stone_frog_water_bowl.jpeg",
+        description: "A stone-look bowl for floating leaves and flowers, with two green frogs climbing over the edge.",
+      },
+      {
+        title: "Green Snake Planter",
+        image: "shivelor_88_green_snake_planter.jpeg",
+        description: "A green snake with detailed scales, coiled around to make a pot for your plant.",
+      },
+      {
+        title: "Sage Turtle Planter",
+        image: "shivelor_89_sage_turtle_planter.jpeg",
+        description: "A sage green clay turtle that carries a small plant in its shell.",
+      },
+      {
+        title: "Frog & Lotus Leaf Incense Holder",
+        image: "shivelor_90_frog_lotus_incense_holder.jpeg",
+        description: "A thoughtful little frog sitting on a green lotus leaf, holding your incense stick.",
+      },
+
+      // ── Miniatures ──
+      {
+        title: "Miniature Music Instruments",
+        image: "shivelor_85_miniature_instruments_diorama.jpeg",
+        description: "A miniature set of Indian instruments: harmonium, tabla, sitar, dholak, damru and more.",
+      },
+      {
+        title: "Miniature Music Instruments on Yellow",
+        image: "shivelor_91_yellow_instruments_diorama.jpeg",
+        description: "Miniature Indian instruments on a bright yellow base: veena, tabla, shehnai, mridangam and more.",
+      },
+      {
+        title: "Maroon & Black Miniature Kitchen Set",
+        image: "shivelor_92_maroon_black_clay_kitchen_set.jpeg",
+        description: "A miniature traditional kitchen set in maroon and black with fine white patterns: chakla-belan, grinding stones, soop and more.",
+      },
+      {
+        title: "Yellow Miniature Kitchen Set",
+        image: "shivelor_93_yellow_wooden_kitchen_set.jpeg",
+        description: "A miniature traditional kitchen set in sunny yellow, hand-painted with white flowers.",
+      },
+
+      // ── Wedding keepsakes ──
+      {
+        title: "Miniature Wedding Thali Set",
+        image: "shivelor_94_miniature_wedding_thali_set.jpeg",
+        description: "Six miniature wedding thalis with tiny clothes, sarees, bangles, bananas and haldi-kumkum bowls.",
+      },
+      {
+        title: "Shubh Vivah Wedding Soop",
+        image: "shivelor_95_yellow_shubh_vivah_soop.jpeg",
+        description: "A yellow bamboo soop painted with the wedding knot and \"Shubh Vivah\", edged in gold lace.",
+      },
+      {
+        title: "Red Lotus Wedding Soop",
+        image: "shivelor_96_red_lotus_wedding_soop.jpeg",
+        description: "A red bamboo soop painted with the wedding knot and a white lotus border, edged in gold lace.",
+      },
     ],
   },
 
