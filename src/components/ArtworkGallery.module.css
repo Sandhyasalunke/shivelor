@@ -62,7 +62,7 @@
   .making { font-size: 11px; line-height: 1.35; }
   .desc, .actions .mailBtn { display: none; }
   .actions { padding-top: 12px; }
-  .actions > a:first-child { flex: 1; min-height: 38px; padding: 0 12px; font-size: 13px; }
+  .actions > :first-child { flex: 1; min-height: 38px; padding: 0 12px; font-size: 13px; gap: 6px; }
 }
 
 @media (max-width: 1000px) {

@@ -13,6 +13,7 @@ const PATHS = {
   menu: <><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>,
   close: <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>,
   expand: <><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" /></>,
+  bag: <><path d="M5.5 8h13l1 12.5h-15Z" /><path d="M9 8V7a3 3 0 0 1 6 0v1" /></>,
   sparkle: <path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6Z" />,
 } as const;
 

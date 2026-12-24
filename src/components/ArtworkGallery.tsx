@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { addToCart, rupees, useCart } from "@/lib/cart";
 import type { ContactLink } from "@/lib/contact";
 import type { ResolvedArtwork } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -12,14 +14,11 @@ export type GalleryItem = ResolvedArtwork & { whatsapp: ContactLink; email: Cont
 type Props = {
   collectionName: string;
   items: GalleryItem[];
-  labels: { enquire: string; email: string; makingTime: string };
+  labels: { enquire: string; email: string; makingTime: string; addToCart: string; inCart: string };
 };
 
 const linkProps = (l: ContactLink) =>
   l.external ? { href: l.href, target: "_blank", rel: "noopener noreferrer" } : { href: l.href };
-
-/* 1500 -> "₹1,500" */
-const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
 /* How many photos either side of the one on screen are loaded ahead of a swipe */
 const PRELOAD = 2;
@@ -38,6 +37,19 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
   const gliding = useRef(false);
   const settleTimer = useRef<number | undefined>(undefined);
   const [index, setIndex] = useState<number | null>(null);
+  const cart = useCart();
+
+  // Pieces with a price can go in the cart; the rest keep "Enquire"
+  const cartButton = (a: GalleryItem, size: string) =>
+    cart[a.cartId] ? (
+      <Link className={`btn btn-outline ${size}`} href="/cart/">
+        {labels.inCart}
+      </Link>
+    ) : (
+      <button type="button" className={`btn btn-primary ${size}`} onClick={() => addToCart(a.cartId)}>
+        <Icon name="bag" size={18} /> {labels.addToCart}
+      </button>
+    );
 
   const show = useCallback(
     (i: number, glide = false) => {
@@ -133,17 +145,33 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
               {a.makingTime && <p className={styles.making}>{labels.makingTime} {a.makingTime}</p>}
               {a.description && <p className={styles.desc}>{a.description}</p>}
               <div className={styles.actions}>
-                <a className="btn btn-primary btn-sm" {...linkProps(a.whatsapp)}>
-                  <Icon name="whatsapp" size={18} /> {labels.enquire}
-                </a>
-                <a
-                  className={`icon-btn icon-btn--outline ${styles.mailBtn}`}
-                  {...linkProps(a.email)}
-                  aria-label={`Email us about ${a.title}`}
-                  title="Email us"
-                >
-                  <Icon name="mail" />
-                </a>
+                {a.price !== null ? (
+                  <>
+                    {cartButton(a, "btn-sm")}
+                    <a
+                      className={`icon-btn icon-btn--outline ${styles.mailBtn}`}
+                      {...linkProps(a.whatsapp)}
+                      aria-label={`Ask on WhatsApp about ${a.title}`}
+                      title={labels.enquire}
+                    >
+                      <Icon name="whatsapp" />
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <a className="btn btn-primary btn-sm" {...linkProps(a.whatsapp)}>
+                      <Icon name="whatsapp" size={18} /> {labels.enquire}
+                    </a>
+                    <a
+                      className={`icon-btn icon-btn--outline ${styles.mailBtn}`}
+                      {...linkProps(a.email)}
+                      aria-label={`Email us about ${a.title}`}
+                      title="Email us"
+                    >
+                      <Icon name="mail" />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </article>
@@ -187,12 +215,15 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
               {current.makingTime && <p className={styles.making}>{labels.makingTime} {current.makingTime}</p>}
               {current.description && <p className={styles.lbDesc}>{current.description}</p>}
               <div className={styles.lbActions}>
-                <a className="btn btn-primary" {...linkProps(current.whatsapp)}>
+                {current.price !== null && cartButton(current, "")}
+                <a className={`btn ${current.price !== null ? "btn-outline" : "btn-primary"}`} {...linkProps(current.whatsapp)}>
                   <Icon name="whatsapp" /> {labels.enquire}
                 </a>
-                <a className="btn btn-outline" {...linkProps(current.email)}>
-                  <Icon name="mail" /> {labels.email}
-                </a>
+                {current.price === null && (
+                  <a className="btn btn-outline" {...linkProps(current.email)}>
+                    <Icon name="mail" /> {labels.email}
+                  </a>
+                )}
               </div>
             </div>
           )}

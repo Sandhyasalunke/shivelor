@@ -40,6 +40,7 @@ export function getCollections(): ResolvedCollection[] {
             used.add(slug);
             return {
               slug,
+              cartId: `${id}/${slug}`,
               title: a.title || "Untitled",
               description: a.description ?? "",
               details: a.details ?? "",

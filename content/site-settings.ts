@@ -211,6 +211,31 @@ export const settings: SiteSettings = {
   /* ------------------------------------------------------------------
      8. "PAGE NOT FOUND" PAGE
      ------------------------------------------------------------------ */
+  cart: {
+    title: "Your Cart",
+    addButton: "Add to cart",
+    inCartButton: "In cart · View",
+    empty: "Your cart is empty.",
+    browse: "Browse the collections",
+    quantity: "Quantity",
+    less: "One less",
+    more: "One more",
+    remove: "Remove",
+    clear: "Empty the cart",
+    summaryTitle: "Order summary",
+    pieces: "Pieces ({count})",
+    shipping: "Delivery",
+    shippingNote: "Confirmed on WhatsApp",
+    subtotal: "Total",
+    makingTimeLabel: "Ships in",
+    orderMakingTime: "Everything is handmade to order. Your parcel ships in",
+    orderButton: "Order on WhatsApp",
+    orderNote: "This opens WhatsApp with your order already typed. We confirm the delivery charge and share payment details there.",
+    // The message that is typed for the customer in WhatsApp
+    whatsappIntro: "Hello Shivelor! I would like to order:",
+    whatsappOutro: "Please confirm the delivery charge and payment details.",
+  },
+
   notFound: {
     title: "This page wandered off.",
     text: "The page you are looking for may have moved. Our collections are just a click away.",

@@ -188,6 +188,29 @@ export type SiteSettings = {
     commissionsWhatsapp: string;
     commissionsEmail: string;
   };
+  cart: {
+    title: string;
+    addButton: string;
+    inCartButton: string;
+    empty: string;
+    browse: string;
+    quantity: string;
+    less: string;
+    more: string;
+    remove: string;
+    clear: string;
+    summaryTitle: string;
+    pieces: string;
+    shipping: string;
+    shippingNote: string;
+    subtotal: string;
+    makingTimeLabel: string;
+    orderMakingTime: string;
+    orderButton: string;
+    orderNote: string;
+    whatsappIntro: string;
+    whatsappOutro: string;
+  };
   notFound: {
     title: string;
     text: string;
@@ -216,6 +239,8 @@ export type Img = {
 
 export type ResolvedArtwork = {
   slug: string;
+  /** The piece's id in the shopping cart: "<collection id>/<slug>". */
+  cartId: string;
   title: string;
   description: string;
   details: string;
