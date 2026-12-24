@@ -12,11 +12,14 @@ export type GalleryItem = ResolvedArtwork & { whatsapp: ContactLink; email: Cont
 type Props = {
   collectionName: string;
   items: GalleryItem[];
-  labels: { enquire: string; email: string };
+  labels: { enquire: string; email: string; makingTime: string };
 };
 
 const linkProps = (l: ContactLink) =>
   l.external ? { href: l.href, target: "_blank", rel: "noopener noreferrer" } : { href: l.href };
+
+/* 1500 -> "₹1,500" */
+const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
 /* How many photos either side of the one on screen are loaded ahead of a swipe */
 const PRELOAD = 2;
@@ -125,7 +128,9 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
             </button>
             <div className={styles.body}>
               <h3 className={styles.title}>{a.title}</h3>
+              {a.price !== null && <p className={styles.price}>{rupees(a.price)}</p>}
               {a.details && <p className={styles.details}>{a.details}</p>}
+              {a.makingTime && <p className={styles.making}>{labels.makingTime} {a.makingTime}</p>}
               {a.description && <p className={styles.desc}>{a.description}</p>}
               <div className={styles.actions}>
                 <a className="btn btn-primary btn-sm" {...linkProps(a.whatsapp)}>
@@ -177,7 +182,9 @@ export function ArtworkGallery({ collectionName, items, labels }: Props) {
                 {collectionName} · {index! + 1} / {items.length}
               </p>
               <h2 className={styles.lbTitle}>{current.title}</h2>
+              {current.price !== null && <p className={styles.price}>{rupees(current.price)}</p>}
               {current.details && <p className={styles.details}>{current.details}</p>}
+              {current.makingTime && <p className={styles.making}>{labels.makingTime} {current.makingTime}</p>}
               {current.description && <p className={styles.lbDesc}>{current.description}</p>}
               <div className={styles.lbActions}>
                 <a className="btn btn-primary" {...linkProps(current.whatsapp)}>

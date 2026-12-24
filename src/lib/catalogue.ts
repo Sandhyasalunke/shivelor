@@ -29,7 +29,7 @@ export function getCollections(): ResolvedCollection[] {
 
       // Shared by the collection and its subcollections, so every piece gets
       // a different id even across Mini / Grand etc.
-      const resolveArtworks = (list: Artwork[] | undefined, pageHref: string): ResolvedArtwork[] =>
+      const resolveArtworks = (list: Artwork[] | undefined, pageHref: string, makingTime = ""): ResolvedArtwork[] =>
         (list ?? [])
           .filter((a) => a && (a.title || a.image))
           .map((a) => {
@@ -43,6 +43,9 @@ export function getCollections(): ResolvedCollection[] {
               title: a.title || "Untitled",
               description: a.description ?? "",
               details: a.details ?? "",
+              price: typeof a.price === "number" && a.price > 0 ? a.price : null,
+              // the piece's own making time, else the (sub)collection's
+              makingTime: (a.makingTime ?? makingTime).trim(),
               trending: Boolean(a.trending),
               trendingOrder: typeof a.trending === "number" && a.trending > 0 ? a.trending : 0,
               href: `${pageHref}#${slug}`,
@@ -56,7 +59,7 @@ export function getCollections(): ResolvedCollection[] {
         .map((s) => {
           const subId = slugify(s.id || s.name);
           const subHref = `${href}${subId}/`;
-          const artworks = resolveArtworks(s.artworks, subHref);
+          const artworks = resolveArtworks(s.artworks, subHref, s.makingTime ?? c.makingTime);
           return {
             id: subId,
             name: s.name || subId,
@@ -72,7 +75,7 @@ export function getCollections(): ResolvedCollection[] {
       // A split collection shows its pieces only on the subcollection pages
       const artworks = subcollections.length
         ? subcollections.flatMap((s) => s.artworks)
-        : resolveArtworks(c.artworks, href);
+        : resolveArtworks(c.artworks, href, c.makingTime);
 
       return {
         id,

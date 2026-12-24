@@ -177,6 +177,7 @@ export const settings: SiteSettings = {
     askWhatsapp: "Ask on WhatsApp",  // shown only on collections that have no photos yet
     askEmail: "Email Us",
     enquireButton: "Enquire",
+    makingTimeLabel: "Handmade to order · ships in", // followed by the making time, e.g. "2–3 days"
     photoComingSoon: "Photograph coming soon",
     emptyTitle: "New pieces are being photographed.",
     emptyText: "Photos for this collection are on their way. Message us to see what is available right now. We would love to show you.",

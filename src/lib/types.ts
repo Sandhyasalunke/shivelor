@@ -15,6 +15,10 @@ export type Artwork = {
   description?: string;
   /** Short facts: size, materials, price… (optional). */
   details?: string;
+  /** Price in rupees, numbers only, e.g. 350. Leave out while the price is not decided. */
+  price?: number;
+  /** How long this piece takes to make, e.g. "4–5 days". Leave out to use the collection's time. */
+  makingTime?: string;
   /** Show this piece in the homepage "Trending" section: true, or a number (1, 2, 3…) for its place there. */
   trending?: boolean | number;
 };
@@ -34,6 +38,8 @@ export type Subcollection = {
   cover?: string;
   /** Which part of the card photo stays visible: "center", "top"… */
   coverFocus?: string;
+  /** How long its pieces take to make, e.g. "2 days". Leave out to use the main collection's time. */
+  makingTime?: string;
   /** The artworks in it, in display order. */
   artworks: Artwork[];
 };
@@ -56,6 +62,8 @@ export type Collection = {
   comingSoon?: boolean;
   /** true = hide this collection everywhere without deleting it. */
   hidden?: boolean;
+  /** How long pieces in this collection take to make, e.g. "2–3 days". */
+  makingTime?: string;
   /** The artworks in this collection, in display order.
       (Leave this out when the collection has subcollections: their artworks go inside them.) */
   artworks?: Artwork[];
@@ -155,6 +163,7 @@ export type SiteSettings = {
     askWhatsapp: string;
     askEmail: string;
     enquireButton: string;
+    makingTimeLabel: string;
     photoComingSoon: string;
     emptyTitle: string;
     emptyText: string;
@@ -210,6 +219,10 @@ export type ResolvedArtwork = {
   title: string;
   description: string;
   details: string;
+  /** Price in rupees; null = no price given yet. */
+  price: number | null;
+  /** Making time for this piece ("" = none given): its own, else its subcollection's, else its collection's. */
+  makingTime: string;
   trending: boolean;
   /** Place in the Trending section (1 = first); 0 = no number given. */
   trendingOrder: number;

@@ -76,7 +76,7 @@ export function CollectionView({ collection, sub }: Props) {
             <ArtworkGallery
               collectionName={sub ? sub.name : collection.name}
               items={items}
-              labels={{ enquire: cp.enquireButton, email: cp.askEmail }}
+              labels={{ enquire: cp.enquireButton, email: cp.askEmail, makingTime: cp.makingTimeLabel }}
             />
           ) : collection.comingSoon ? (
             <div className={styles.narrow}>
