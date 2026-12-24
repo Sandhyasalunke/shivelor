@@ -1019,11 +1019,6 @@ export const catalogue: Collection[] = [
         description: "White planters shaped like little people who sit, lounge and dangle their legs off the shelf.",
       },
       {
-        title: "Duck Snack Bowl",
-        image: "shivelor_72_duck_snack_bowl.jpeg",
-        description: "A relaxed white duck bowl for snacks, with a little yellow dip cup on its tail.",
-      },
-      {
         title: "Pastel Blob Wall Shelves",
         image: "shivelor_73_pastel_blob_wall_shelves.jpeg",
         description: "Playful blob-shaped wall shelves in soft pastels, perfect for showing off tiny treasures.",
@@ -1079,18 +1074,8 @@ export const catalogue: Collection[] = [
         image: "shivelor_82_terracotta_geometric_bottles.jpeg",
         description: "Glass bottles hand-painted with bold lines and curves in terracotta, cream and blush.",
       },
-      {
-        title: "Pebble Black Vase",
-        image: "shivelor_83_pebble_black_vase_magenta.jpeg",
-        description: "A matte black vase with pebbles climbing up from its base.",
-      },
 
       // ── Planters and garden friends ──
-      {
-        title: "Frog Stone Water Bowl",
-        image: "shivelor_87_stone_frog_water_bowl.jpeg",
-        description: "A stone-look bowl for floating leaves and flowers, with two green frogs climbing over the edge.",
-      },
       {
         title: "Green Snake Planter",
         image: "shivelor_88_green_snake_planter.jpeg",
